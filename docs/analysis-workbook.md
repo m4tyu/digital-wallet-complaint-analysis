@@ -27,7 +27,7 @@ Which mobile or digital wallet complaint issues should a Customer Operations Man
 3. **Expected output:** Issue-level ranking, monthly trend (`YYYY-MM`), company concentration, and January 2025 spike decomposition.
 4. **Query approach:** CTEs + window functions in DuckDB (`notebooks/digital_wallet_eda.ipynb`, `sql/01`–`sql/12`) and validation queries (`sql/executive_overview_validation.sql`).
 5. **SQL:** See `sql/01_issue_volume.sql` through `sql/12_issue_prioritization.sql` and `sql/executive_overview_validation.sql`.
-6. **Validation:** Verified against `data/inspection/coverage.json`, `output/decision_upgrade_validation.json`, and `output/executive_overview_validation.json` (`23,063` total, `23,063` unique IDs, `264` companies, `9` issues, `24` months).
+6. **Validation:** Verified against `data/inspection/coverage.json` and `output/executive_overview_validation.json` (`23,063` total, `23,063` unique IDs, `264` companies, `9` issues, `24` months).
 7. **Interpretation & Recommended Actions:**
    - **Action 1:** Decompose `Unauthorized transactions or other transaction problem` (`7,418` complaints, `153` late) by sub-issue before assigning engineering or fraud-ops fixes.
    - **Action 2:** Triage `Trouble accessing funds in your mobile or digital wallet` (`4,404` complaints, `3.43%` late rate, `151` late) to reduce SLA bottlenecks on fund-hold cases.

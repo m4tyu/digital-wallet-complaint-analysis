@@ -2,7 +2,7 @@
 
 A portfolio data analytics project designed for a **Customer Operations Manager** at a digital payments business to decide which mobile or digital wallet complaint issues deserve investigation and operational action first.
 
-![Digital Wallet Complaint Operations Dashboard](output/screenshots/19-executive-overview-clean.png)
+![Digital Wallet Complaint Operations Dashboard](output/screenshots/executive-overview.png)
 
 ## Business Decision & Scope
 
@@ -67,13 +67,13 @@ A portfolio data analytics project designed for a **Customer Operations Manager*
    - `python scripts/download_cfpb.py` — downloads and validates `data/raw/digital_wallet_2024_2025.csv` against `data/inspection/coverage.json` (`sha256: 349570b33bb7bd7539d361066934b553d58cb434176472ca6fd65b6955167e3b`).
 2. **SQL Analysis & Validation (`sql/`):**
    - Exploratory queries (`01_issue_volume.sql` – `12_issue_prioritization.sql`) target `digital_wallet_2024_2025` (used in `notebooks/digital_wallet_eda.ipynb` via DuckDB).
-   - Dashboard validation queries (`sql/executive_overview_validation.sql`) target the `complaints` table in `data/processed/wallet.db` / Power BI model.
+   - Dashboard validation queries (`sql/executive_overview_validation.sql`) run in DuckDB or SQLite against the `complaints` table.
 3. **Power BI Dashboard (`output/`):**
    - Open `output/wallet_executive_overview.pbip` (or `output/wallet_executive_overview.pbix`) in Power BI Desktop.
 
 ## Project Structure
 
-- `scripts/`: CFPB inspection, download, and Power BI build/validation scripts
+- `scripts/`: Reproducible CFPB API metadata inspection (`inspect_cfpb.py`) and validated CSV download (`download_cfpb.py`)
 - `sql/`: Reproducible analytical and dashboard validation SQL queries
 - `notebooks/`: Exploratory DuckDB/Python notebooks (`notebooks/digital_wallet_eda.ipynb`)
 - `data/inspection/`: Source metadata and coverage checks (`coverage.json`)

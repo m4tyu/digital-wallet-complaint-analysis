@@ -7,3 +7,7 @@ data/processed/*
 *.db
 *.db-journal
 *.pbix
+.agents/
+.specify/
+**/.pbi/cache.abf
+**/.pbi/localSettings.json

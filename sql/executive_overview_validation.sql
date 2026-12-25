@@ -3,13 +3,13 @@ SELECT COUNT(*) AS complaints,
        COUNT(DISTINCT "Complaint ID") AS unique_ids,
        COUNT(DISTINCT "Company") AS companies,
        COUNT(DISTINCT "Issue") AS issues,
-       MIN(LEFT("Date received",10)) AS first_date,
-       MAX(LEFT("Date received",10)) AS last_date,
-       COUNT(DISTINCT LEFT("Date received",7)) AS months
+       MIN(SUBSTR("Date received",1,10)) AS first_date,
+       MAX(SUBSTR("Date received",1,10)) AS last_date,
+       COUNT(DISTINCT SUBSTR("Date received",1,7)) AS months
 FROM complaints;
 
 -- 2. Annual volume and response performance
-SELECT LEFT("Date received",4) AS received_year,
+SELECT SUBSTR("Date received",1,4) AS received_year,
        COUNT(*) AS complaints,
        COUNT(*) FILTER (WHERE "Timely response?"='Yes') AS timely,
        COUNT(*) FILTER (WHERE "Timely response?"='No') AS late,
@@ -44,7 +44,7 @@ SELECT issue, complaint_count,
 FROM totals ORDER BY complaint_count DESC, issue ASC LIMIT 5;
 
 -- 5. Monthly history
-SELECT LEFT("Date received",7) AS complaint_month,
+SELECT SUBSTR("Date received",1,7) AS complaint_month,
        COUNT(*) AS monthly_complaints
 FROM complaints GROUP BY 1 ORDER BY 1;
 

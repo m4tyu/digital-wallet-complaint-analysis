@@ -1,0 +1,87 @@
+import EvidenceFigure from "@/components/EvidenceFigure";
+
+<div id="analysis" />
+
+## Digital Wallet Complaint Operations: Volume surged 190% in 2025, while fund-access delays strained SLAs.
+
+I analyzed **23,063** public CFPB complaints for the `Mobile or digital wallet` sub-product (2024–2025) to answer one operational question: **which complaint issues should a Customer Operations Manager investigate and address first?**
+
+Instead of ranking issues by raw volume alone, I combined total workload, monthly spike behavior, company concentration, and late-response rate. Two issues—*Unauthorized transactions or other transaction problem* and *Trouble accessing funds in your mobile or digital wallet*—account for **51.26% of all complaints** and **53.71% (304 of 566)** of all late responses.
+
+<EvidenceFigure name="executive-overview" />
+
+## 1. Prioritize `Unauthorized transactions or other transaction problem`, but split the bucket first
+
+*Unauthorized transactions or other transaction problem* is the largest issue by both total volume (**7,418 complaints, 32.16% share**) and late-response workload (**153 late responses**, `2.06%` late rate).
+
+However, because CFPB bundles `"other transaction problem"` into the same label, the category mixes unauthorized access claims with failed or delayed P2P and settlement errors.
+
+**Recommendation:** Segment this bucket by `Sub-issue` and company-level narratives before launching remediation so fraud-ops and payment-settlement teams do not treat distinct failure modes as one queue.
+
+## 2. Escalate `Trouble accessing funds in your mobile or digital wallet` for SLA & queue triage
+
+*Trouble accessing funds in your mobile or digital wallet* ranks third in volume (**4,404 complaints, 19.10% share**) but carries the **highest late-response rate among top issues at 3.43%** (**151 late responses**).
+
+<div className="eda-table-wrap"><table><thead><tr><th scope="col">Issue (Top 5 of 9)</th><th scope="col">Complaints</th><th scope="col">Share</th><th scope="col">Late responses</th><th scope="col">Late rate</th></tr></thead><tbody><tr><td>Unauthorized transactions or other transaction problem</td><td>7,418</td><td>32.16%</td><td>153</td><td>2.06%</td></tr><tr><td>Fraud or scam</td><td>6,784</td><td>29.42%</td><td>136</td><td>2.00%</td></tr><tr><td>Trouble accessing funds in your mobile or digital wallet</td><td>4,404</td><td>19.10%</td><td>151</td><td>3.43%</td></tr><tr><td>Managing, opening, or closing your mobile wallet account</td><td>2,531</td><td>10.97%</td><td>82</td><td>3.24%</td></tr><tr><td>Confusing or missing disclosures</td><td>871</td><td>3.78%</td><td>13</td><td>1.49%</td></tr></tbody></table></div>
+
+Together, *Unauthorized transactions* and *Trouble accessing funds* generate **304 of 566 late responses (53.71%)** across the entire scoped dataset.
+
+**Recommendation:** Audit queue routing and escalation handoffs for fund-access holds and account freezes, where response delays are disproportionately high relative to total volume.
+
+## 3. Separate the January 2025 spike and company concentration from baseline capacity
+
+Annual volume surged **+190.04%** from **5,913** complaints in 2024 to **17,150** in 2025, driven by a sharp **January 2025 peak of 3,455 complaints** (compared with `632` in December 2024 and a 24-month mean of `961`). The top two company-issue pairs accounted for **37.58%** (`+1,061` of `+2,823`) of the December-to-January net increase.
+
+Across **264** companies, five operators represent **81.07%** of all complaints, led by **Block, Inc.** (`8,723`, `37.82%`) and **Paypal Holdings, Inc** (`6,387`).
+
+**Recommendation:** Separate baseline operations staffing from acute incident response by reviewing January 2025 company-issue drivers, while keeping in mind that raw company counts reflect market scale rather than customer-normalized complaint rates.
+
+## The problem
+
+Raw complaint logs are easy to count and easy to misread. Ranking issues purely by total volume misses operational bottlenecks where smaller queues miss SLAs, while comparing companies by raw counts ignores customer-base size and treats a timely CFPB response (`97.55%`) as proof of customer resolution.
+
+## My contribution
+
+**Led by me:** Problem framing, metric definitions, DuckDB/SQL analytical queries, Power BI executive dashboard design, and validation checks.
+
+**AI-assisted workflow:** AI coding assistance supported Python script scaffolding, Power BI PBIP/TMDL automation, and documentation formatting. I verified every figure against independent SQL validation queries and Power BI Desktop exports.
+
+## Architecture
+
+Public CFPB Consumer Complaint Database records are inspected and downloaded via Python (`scripts/inspect_cfpb.py`, `scripts/download_cfpb.py`) with SHA-256 verification against `data/inspection/coverage.json`. Analytical queries (`sql/01`–`sql/12` and `sql/executive_overview_validation.sql`) run in DuckDB and SQLite using CTEs and window functions (`SUM(...) OVER ()`, `COUNT(*) FILTER (WHERE ...)`), feeding a single-page Power BI executive overview (`wallet_executive_overview.pbip` / `.pbix`).
+
+## Decisions
+
+**Scope to a single coherent sub-product.** Filtering strictly to `Mobile or digital wallet` under `Money transfer, virtual currency, or money service` avoids mixing unrelated products like check cashing or virtual currency exchanges.
+
+**Pair volume with late-response rate.** Measuring `Late ('No') / (Timely ('Yes') + Late ('No'))` surfaces operational strain on fund-access complaints that volume-only rankings overlook.
+
+**Keep caveats visible on the executive page.** The left rail and footer explicitly note that raw counts lack customer denominators and that timely responses do not establish resolution.
+
+## Outcomes
+
+- **Coverage verified:** `23,063` complaints, `23,063` unique complaint IDs, `264` companies, `9` issues, and all `24` calendar months (January 2024 – December 2025) populated.
+- **Response outcomes:** `89.19%` (`20,571`) closed with explanation, `5.34%` (`1,231`) closed with monetary relief, `5.32%` (`1,228`) closed with non-monetary relief, and `0.14%` (`33`) untimely response.
+- **Reproducible deliverables:** Executed DuckDB/Python EDA notebook (`23` executed cells, `0` errors), SQL validation suite, and standalone Power BI `.pbix`/`.pbip` + native PDF export.
+
+## Limitations
+
+CFPB records reflect consumer-submitted allegations rather than verified misconduct. The dataset has no customer or transaction denominator, so higher complaint counts for large operators (such as Block, Inc. and PayPal) do not measure per-customer complaint rates. Timely response (`97.55%`) only indicates a reply within CFPB's reporting window; `89.19%` closed with explanation alone.
+
+## What I learned
+
+- **Operational strain hides behind high-level averages:** A `97.55%` overall timely rate conceals a `3.43%` late rate on fund-access complaints—more than double the rate of disclosure complaints (`1.49%`).
+- **Category labels shape actionability:** Bundled labels like `"Unauthorized transactions or other transaction problem"` require sub-issue decomposition before engineering or operations teams can act.
+- **Separate acute spikes from baseline trends:** Decomposing the January 2025 surge prevented a one-month jump from distorting long-term staffing assumptions.
+
+## Reproduce the analysis
+
+- [Download executed EDA notebook (.ipynb)](/evidence/wallet-ops/digital_wallet_eda.ipynb)
+- [Open working Google Colab notebook ↗](https://colab.research.google.com/drive/1ZrIz5xitQVeHX7-hDbMGQgxJsyEb4bZJ)
+- [Download Power BI Executive Overview (PDF)](/evidence/wallet-ops/wallet_executive_overview.pdf)
+
+<aside className="analysis-note">
+
+**Data Scope & Limitations** — Public CFPB Consumer Complaint Database extract (snapshot: December 7, 2026; SHA-256 verified), scoped to `Mobile or digital wallet` from January 1, 2024 to December 31, 2025 (`23,063` unique complaints). Raw counts are not customer-normalized rates. Timely response (`97.55%`) measures reporting-window compliance rather than resolution or customer satisfaction.
+
+</aside>

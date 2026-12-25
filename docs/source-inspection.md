@@ -31,7 +31,3 @@ The download passed these checks:
 ## Company comparison candidates
 
 Block, Inc. and Paypal Holdings, Inc have the largest scoped totals, with 8,723 and 6,387 records respectively. These totals establish available volume only. Company selection still requires checks of monthly coverage, response fields, and possible changes in complaint composition.
-
-## Environment
-
-The repository started without files or commits and contains no local AGENTS.md instructions. Python 3.12, pandas, and SQLite 3.45.3 are available. The standard-library scripts require no package installation. Initial checks did not locate Power BI Desktop on PATH or at the two common locations inspected, so its installation status remains unconfirmed.
