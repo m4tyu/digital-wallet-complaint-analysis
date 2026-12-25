@@ -1,0 +1,53 @@
+table SpikeDrivers
+	lineageTag: a088e76b-9016-4f9c-bd95-2402a94af3ba
+
+	measure 'Net Complaint Change' = SUM(SpikeDrivers[NetChange])
+		formatString: #,0
+		lineageTag: 8385d54b-8945-4354-b164-3f414e873e17
+
+	measure 'December Complaints' = SUM(SpikeDrivers[DecCount])
+		lineageTag: 687dcf58-8d50-44c8-baeb-0429b59acbfc
+
+	measure 'January Complaints' = SUM(SpikeDrivers[JanCount])
+		lineageTag: 2b6b0a0d-822d-4f3c-9c6e-f0790661f2b3
+
+	column SortOrder
+		dataType: int64
+		lineageTag: 2d4ed28e-988d-4131-9ed8-eb9d68f1d626
+		sourceColumn: [SortOrder]
+
+	column Driver
+		dataType: string
+		lineageTag: 84d46686-0686-46e6-87da-875924b57a3f
+		sourceColumn: [Driver]
+		sortByColumn: SortOrder
+
+	column Company
+		dataType: string
+		lineageTag: f4b41642-4f60-4481-9fb9-1928dbd8a082
+		sourceColumn: [Company]
+
+	column Issue
+		dataType: string
+		lineageTag: 3e4c70ea-cfaa-4c05-9796-2fcc02cd5532
+		sourceColumn: [Issue]
+
+	column DecCount
+		dataType: int64
+		lineageTag: 9729d4e2-f7cb-4191-a6e9-c867a64fa1c9
+		sourceColumn: [DecCount]
+
+	column JanCount
+		dataType: int64
+		lineageTag: 72a3d47d-91ab-4089-a865-8baa989a630c
+		sourceColumn: [JanCount]
+
+	column NetChange
+		dataType: int64
+		lineageTag: 92b3ae52-ddca-4b72-9c00-bda24a53d654
+		sourceColumn: [NetChange]
+
+	partition SpikeDrivers = calculated
+		mode: import
+		source = DATATABLE("SortOrder", INTEGER, "Driver", STRING, "Company", STRING, "Issue", STRING, "DecCount", INTEGER, "JanCount", INTEGER, "NetChange", INTEGER, {{1, "Block, Inc. | Unauthorized transactions or other transaction problem", "Block, Inc.", "Unauthorized transactions or other transaction problem", 41, 679, 638}, {2, "Block, Inc. | Fraud or scam", "Block, Inc.", "Fraud or scam", 52, 475, 423}, {3, "Early Warning Services, LLC | Unauthorized transactions or other transaction problem", "Early Warning Services, LLC", "Unauthorized transactions or other transaction problem", 6, 332, 326}, {4, "Early Warning Services, LLC | Fraud or scam", "Early Warning Services, LLC", "Fraud or scam", 22, 304, 282}, {5, "Early Warning Services, LLC | Confusing or missing disclosures", "Early Warning Services, LLC", "Confusing or missing disclosures", 0, 263, 263}, {6, "All remaining company–issue pairs | All remaining issue categories", "All remaining company–issue pairs", "All remaining issue categories", 511, 1402, 891}})
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "wallet_operations"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "519ecfe7-f083-49b9-a734-9c165e825aab"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "total": 23063,
+  "unique_ids": 23063,
+  "companies": 264,
+  "issues": 9,
+  "timely": 22497,
+  "late": 566,
+  "timely_pct": 97.54585266444089,
+  "leading_issue_share_pct": 32.16407232363526,
+  "top5_company_share_pct": 81.07358106057322,
+  "top5_issue_share_pct": 95.42557342930235,
+  "response_outcomes": {
+    "Closed with explanation": 20571,
+    "Closed with monetary relief": 1231,
+    "Closed with non-monetary relief": 1228,
+    "Untimely response": 33
+  },
+  "display_labels": {
+    "Trouble accessing funds in your mobile or digital wallet": "Trouble accessing funds in your\nmobile or digital wallet",
+    "Fraud or scam": "Fraud or scam",
+    "Unauthorized transactions or other transaction problem": "Unauthorized transactions or\nother transaction problem",
+    "Confusing or misleading advertising or marketing": "Confusing or misleading\nadvertising or marketing",
+    "Managing, opening, or closing your mobile wallet account": "Managing, opening, or closing\nyour mobile wallet account",
+    "Unexpected or other fees": "Unexpected or other fees",
+    "Confusing or missing disclosures": "Confusing or missing\ndisclosures",
+    "Problem adding money": "Problem adding money",
+    "Overdraft, savings, or rewards features": "Overdraft, savings, or rewards\nfeatures"
+  },
+  "source_csv_sha256": "349570b33bb7bd7539d361066934b553d58cb434176472ca6fd65b6955167e3b",
+  "notebook_executed_cells": 7,
+  "notebook_cell_errors": 0,
+  "desktop_year_2024_checked": true,
+  "desktop_block_share_37_73_checked": true,
+  "native_clear_all_button_checked": true,
+  "single_visible_page": true,
+  "standalone_pbix_saved": true,
+  "native_pdf_exported": true
+}

@@ -1,0 +1,2241 @@
+{
+  "retrieved_at_utc": "2026-12-07T04:42:20.482039+00:00",
+  "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?size=3&date_received_min=2024-01-01&date_received_max=2025-12-31&product=Money+transfer%2C+virtual+currency%2C+or+money+service%E2%80%A2Mobile+or+digital+wallet",
+  "response": {
+    "took": 1571,
+    "timed_out": false,
+    "_shards": {
+      "total": 5,
+      "successful": 5,
+      "skipped": 0,
+      "failed": 0
+    },
+    "hits": {
+      "total": {
+        "value": 23063,
+        "relation": "eq"
+      },
+      "max_score": null,
+      "hits": [
+        {
+          "_index": "complaint-public-v1",
+          "_id": "9999493",
+          "_score": 1.0,
+          "_source": {
+            "product": "Money transfer, virtual currency, or money service",
+            "date_sent_to_company": "2024-09-04T00:30:46.000Z",
+            "issue": "Fraud or scam",
+            "sub_product": "Mobile or digital wallet",
+            "zip_code": "32223",
+            "tags": null,
+            "complaint_id": "9999493",
+            "timely": "Yes",
+            "company_response": "Closed with explanation",
+            "submitted_via": "Web",
+            "company": "NAVY FEDERAL CREDIT UNION",
+            "date_received": "2024-09-04T00:09:21.000Z",
+            "state": "FL",
+            "company_public_response": "Company believes it acted appropriately as authorized by contract or law",
+            "sub_issue": null
+          },
+          "sort": [
+            1.0,
+            "9999493"
+          ]
+        },
+        {
+          "_index": "complaint-public-v1",
+          "_id": "9999385",
+          "_score": 1.0,
+          "_source": {
+            "product": "Money transfer, virtual currency, or money service",
+            "date_sent_to_company": "2024-09-03T23:47:47.000Z",
+            "issue": "Confusing or misleading advertising or marketing",
+            "sub_product": "Mobile or digital wallet",
+            "zip_code": "35118",
+            "tags": null,
+            "complaint_id": "9999385",
+            "timely": "Yes",
+            "company_response": "Closed with explanation",
+            "submitted_via": "Phone",
+            "company": "SYNCHRONY FINANCIAL",
+            "date_received": "2024-09-03T23:29:32.000Z",
+            "state": "AL",
+            "company_public_response": "Company has responded to the consumer and the CFPB and chooses not to provide a public response",
+            "sub_issue": null
+          },
+          "sort": [
+            1.0,
+            "9999385"
+          ]
+        },
+        {
+          "_index": "complaint-public-v1",
+          "_id": "9996975",
+          "_score": 1.0,
+          "_source": {
+            "product": "Money transfer, virtual currency, or money service",
+            "date_sent_to_company": "2024-09-03T21:52:22.000Z",
+            "issue": "Fraud or scam",
+            "sub_product": "Mobile or digital wallet",
+            "zip_code": "20105",
+            "tags": null,
+            "complaint_id": "9996975",
+            "timely": "Yes",
+            "company_response": "Closed with explanation",
+            "submitted_via": "Web",
+            "company": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+            "date_received": "2024-09-03T21:29:42.000Z",
+            "state": "VA",
+            "company_public_response": "Company has responded to the consumer and the CFPB and chooses not to provide a public response",
+            "sub_issue": null
+          },
+          "sort": [
+            1.0,
+            "9996975"
+          ]
+        }
+      ]
+    },
+    "aggregations": {
+      "product": {
+        "doc_count": 8177166,
+        "product": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "Credit reporting or other personal consumer reports",
+              "doc_count": 7175867,
+              "sub_product.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": [
+                  {
+                    "key": "Credit reporting",
+                    "doc_count": 7146742
+                  },
+                  {
+                    "key": "Other personal consumer report",
+                    "doc_count": 29125
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Debt collection",
+              "doc_count": 439088,
+              "sub_product.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": [
+                  {
+                    "key": "I do not know",
+                    "doc_count": 225156
+                  },
+                  {
+                    "key": "Other debt",
+                    "doc_count": 70472
+                  },
+                  {
+                    "key": "Credit card debt",
+                    "doc_count": 65568
+                  },
+                  {
+                    "key": "Telecommunications debt",
+                    "doc_count": 20364
+                  },
+                  {
+                    "key": "Rental debt",
+                    "doc_count": 19322
+                  },
+                  {
+                    "key": "Medical debt",
+                    "doc_count": 16107
+                  },
+                  {
+                    "key": "Auto debt",
+                    "doc_count": 12973
+                  },
+                  {
+                    "key": "Payday loan debt",
+                    "doc_count": 4667
+                  },
+                  {
+                    "key": "Federal student loan debt",
+                    "doc_count": 1510
+                  },
+                  {
+                    "key": "Private student loan debt",
+                    "doc_count": 1481
+                  },
+                  {
+                    "key": "Mortgage debt",
+                    "doc_count": 1468
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Credit card",
+              "doc_count": 165967,
+              "sub_product.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": [
+                  {
+                    "key": "General-purpose credit card or charge card",
+                    "doc_count": 148344
+                  },
+                  {
+                    "key": "Store credit card",
+                    "doc_count": 17623
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Checking or savings account",
+              "doc_count": 137016,
+              "sub_product.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": [
+                  {
+                    "key": "Checking account",
+                    "doc_count": 112650
+                  },
+                  {
+                    "key": "Other banking product or service",
+                    "doc_count": 11258
+                  },
+                  {
+                    "key": "Savings account",
+                    "doc_count": 10335
+                  },
+                  {
+                    "key": "CD (Certificate of Deposit)",
+                    "doc_count": 2767
+                  },
+                  {
+                    "key": "Credit reporting",
+                    "doc_count": 1
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Money transfer, virtual currency, or money service",
+              "doc_count": 101370,
+              "sub_product.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": [
+                  {
+                    "key": "Domestic (US) money transfer",
+                    "doc_count": 62403
+                  },
+                  {
+                    "key": "Mobile or digital wallet",
+                    "doc_count": 23063
+                  },
+                  {
+                    "key": "Virtual currency",
+                    "doc_count": 8537
+                  },
+                  {
+                    "key": "International money transfer",
+                    "doc_count": 4405
+                  },
+                  {
+                    "key": "Money order, traveler's check or cashier's check",
+                    "doc_count": 1620
+                  },
+                  {
+                    "key": "Check cashing service",
+                    "doc_count": 843
+                  },
+                  {
+                    "key": "Foreign currency exchange",
+                    "doc_count": 499
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Mortgage",
+              "doc_count": 46135,
+              "sub_product.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": [
+                  {
+                    "key": "Conventional home mortgage",
+                    "doc_count": 26709
+                  },
+                  {
+                    "key": "FHA mortgage",
+                    "doc_count": 8385
+                  },
+                  {
+                    "key": "VA mortgage",
+                    "doc_count": 4657
+                  },
+                  {
+                    "key": "Home equity loan or line of credit (HELOC)",
+                    "doc_count": 3451
+                  },
+                  {
+                    "key": "Other type of mortgage",
+                    "doc_count": 1383
+                  },
+                  {
+                    "key": "Reverse mortgage",
+                    "doc_count": 612
+                  },
+                  {
+                    "key": "Manufactured home loan",
+                    "doc_count": 497
+                  },
+                  {
+                    "key": "USDA mortgage",
+                    "doc_count": 441
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Student loan",
+              "doc_count": 35918,
+              "sub_product.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": [
+                  {
+                    "key": "Federal student loan servicing",
+                    "doc_count": 28467
+                  },
+                  {
+                    "key": "Private student loan",
+                    "doc_count": 7451
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Vehicle loan or lease",
+              "doc_count": 34128,
+              "sub_product.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": [
+                  {
+                    "key": "Loan",
+                    "doc_count": 29791
+                  },
+                  {
+                    "key": "Lease",
+                    "doc_count": 4337
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Payday loan, title loan, personal loan, or advance loan",
+              "doc_count": 22173,
+              "sub_product.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": [
+                  {
+                    "key": "Installment loan",
+                    "doc_count": 11988
+                  },
+                  {
+                    "key": "Personal line of credit",
+                    "doc_count": 4217
+                  },
+                  {
+                    "key": "Payday loan",
+                    "doc_count": 3633
+                  },
+                  {
+                    "key": "Title loan",
+                    "doc_count": 1558
+                  },
+                  {
+                    "key": "Other advances of future income",
+                    "doc_count": 452
+                  },
+                  {
+                    "key": "Earned wage access",
+                    "doc_count": 215
+                  },
+                  {
+                    "key": "Pawn loan",
+                    "doc_count": 83
+                  },
+                  {
+                    "key": "Tax refund anticipation loan or check",
+                    "doc_count": 27
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Prepaid card",
+              "doc_count": 12825,
+              "sub_product.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": [
+                  {
+                    "key": "General-purpose prepaid card",
+                    "doc_count": 7192
+                  },
+                  {
+                    "key": "Government benefit card",
+                    "doc_count": 3287
+                  },
+                  {
+                    "key": "Gift card",
+                    "doc_count": 1712
+                  },
+                  {
+                    "key": "Payroll card",
+                    "doc_count": 618
+                  },
+                  {
+                    "key": "Student prepaid card",
+                    "doc_count": 16
+                  }
+                ]
+              }
+            },
+            {
+              "key": "Debt or credit management",
+              "doc_count": 6679,
+              "sub_product.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": [
+                  {
+                    "key": "Debt settlement",
+                    "doc_count": 3443
+                  },
+                  {
+                    "key": "Credit repair services",
+                    "doc_count": 2903
+                  },
+                  {
+                    "key": "Mortgage modification or foreclosure avoidance",
+                    "doc_count": 242
+                  },
+                  {
+                    "key": "Student loan debt relief",
+                    "doc_count": 91
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "issue": {
+        "doc_count": 23063,
+        "issue": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "Unauthorized transactions or other transaction problem",
+              "doc_count": 7418,
+              "sub_issue.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": []
+              }
+            },
+            {
+              "key": "Fraud or scam",
+              "doc_count": 6784,
+              "sub_issue.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": []
+              }
+            },
+            {
+              "key": "Trouble accessing funds in your mobile or digital wallet",
+              "doc_count": 4404,
+              "sub_issue.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": []
+              }
+            },
+            {
+              "key": "Managing, opening, or closing your mobile wallet account",
+              "doc_count": 2531,
+              "sub_issue.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": []
+              }
+            },
+            {
+              "key": "Confusing or missing disclosures",
+              "doc_count": 871,
+              "sub_issue.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": []
+              }
+            },
+            {
+              "key": "Unexpected or other fees",
+              "doc_count": 358,
+              "sub_issue.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": []
+              }
+            },
+            {
+              "key": "Confusing or misleading advertising or marketing",
+              "doc_count": 339,
+              "sub_issue.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": []
+              }
+            },
+            {
+              "key": "Problem adding money",
+              "doc_count": 275,
+              "sub_issue.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": []
+              }
+            },
+            {
+              "key": "Overdraft, savings, or rewards features",
+              "doc_count": 83,
+              "sub_issue.raw": {
+                "doc_count_error_upper_bound": 0,
+                "sum_other_doc_count": 0,
+                "buckets": []
+              }
+            }
+          ]
+        }
+      },
+      "timely": {
+        "doc_count": 23063,
+        "timely": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "Yes",
+              "doc_count": 22497
+            },
+            {
+              "key": "No",
+              "doc_count": 566
+            }
+          ]
+        }
+      },
+      "company_response": {
+        "doc_count": 23063,
+        "company_response": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "Closed with explanation",
+              "doc_count": 20571
+            },
+            {
+              "key": "Closed with monetary relief",
+              "doc_count": 1231
+            },
+            {
+              "key": "Closed with non-monetary relief",
+              "doc_count": 1228
+            },
+            {
+              "key": "Untimely response",
+              "doc_count": 33
+            }
+          ]
+        }
+      },
+      "submitted_via": {
+        "doc_count": 23063,
+        "submitted_via": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "Web",
+              "doc_count": 21561
+            },
+            {
+              "key": "Phone",
+              "doc_count": 1183
+            },
+            {
+              "key": "Referral",
+              "doc_count": 258
+            },
+            {
+              "key": "Postal mail",
+              "doc_count": 61
+            }
+          ]
+        }
+      },
+      "company": {
+        "doc_count": 23063,
+        "company": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "Block, Inc.",
+              "doc_count": 8723
+            },
+            {
+              "key": "Paypal Holdings, Inc",
+              "doc_count": 6387
+            },
+            {
+              "key": "Early Warning Services, LLC",
+              "doc_count": 1758
+            },
+            {
+              "key": "Chime Financial Inc",
+              "doc_count": 1008
+            },
+            {
+              "key": "JPMORGAN CHASE & CO.",
+              "doc_count": 822
+            },
+            {
+              "key": "WELLS FARGO & COMPANY",
+              "doc_count": 705
+            },
+            {
+              "key": "BANK OF AMERICA, NATIONAL ASSOCIATION",
+              "doc_count": 455
+            },
+            {
+              "key": "ROBINHOOD MARKETS INC.",
+              "doc_count": 369
+            },
+            {
+              "key": "Coinbase, Inc.",
+              "doc_count": 195
+            },
+            {
+              "key": "Google Compare Credit Cards Inc.",
+              "doc_count": 139
+            },
+            {
+              "key": "CAPITAL ONE FINANCIAL CORPORATION",
+              "doc_count": 133
+            },
+            {
+              "key": "NAVY FEDERAL CREDIT UNION",
+              "doc_count": 129
+            },
+            {
+              "key": "Skrill USA, Inc.",
+              "doc_count": 106
+            },
+            {
+              "key": "TransferWise Ltd",
+              "doc_count": 106
+            },
+            {
+              "key": "PNC Bank N.A.",
+              "doc_count": 95
+            },
+            {
+              "key": "SOFI TECHNOLOGIES, INC.",
+              "doc_count": 84
+            },
+            {
+              "key": "SYNCHRONY FINANCIAL",
+              "doc_count": 84
+            },
+            {
+              "key": "Klarna AB",
+              "doc_count": 68
+            },
+            {
+              "key": "U.S. BANCORP",
+              "doc_count": 63
+            },
+            {
+              "key": "Credit Karma, LLC",
+              "doc_count": 62
+            },
+            {
+              "key": "TD BANK US HOLDING COMPANY",
+              "doc_count": 58
+            },
+            {
+              "key": "CITIBANK, N.A.",
+              "doc_count": 50
+            },
+            {
+              "key": "GOLDMAN SACHS BANK USA",
+              "doc_count": 48
+            },
+            {
+              "key": "TRUIST FINANCIAL CORPORATION",
+              "doc_count": 44
+            },
+            {
+              "key": "UNITED SERVICES AUTOMOBILE ASSOCIATION",
+              "doc_count": 44
+            },
+            {
+              "key": "Meta Payments Inc.",
+              "doc_count": 42
+            },
+            {
+              "key": "Affirm Holdings, Inc",
+              "doc_count": 40
+            },
+            {
+              "key": "FinCo Services Inc DBA Current",
+              "doc_count": 40
+            },
+            {
+              "key": "Foris DAX, Inc.",
+              "doc_count": 39
+            },
+            {
+              "key": "MoneyLion Inc.",
+              "doc_count": 37
+            },
+            {
+              "key": "Winklevoss Exchange LLC",
+              "doc_count": 35
+            },
+            {
+              "key": "Albert Corporation",
+              "doc_count": 33
+            },
+            {
+              "key": "CITIZENS FINANCIAL GROUP, INC.",
+              "doc_count": 32
+            },
+            {
+              "key": "HUNTINGTON NATIONAL BANK, THE",
+              "doc_count": 32
+            },
+            {
+              "key": "FISERV FINXACT CORE",
+              "doc_count": 30
+            },
+            {
+              "key": "Revolut Technologies Inc.",
+              "doc_count": 30
+            },
+            {
+              "key": "Netspend Corporation",
+              "doc_count": 29
+            },
+            {
+              "key": "Blockchain.com, Inc.",
+              "doc_count": 28
+            },
+            {
+              "key": "Dave Operating, LLC",
+              "doc_count": 28
+            },
+            {
+              "key": "Mercari, Inc.",
+              "doc_count": 28
+            },
+            {
+              "key": "DailyPay, Inc",
+              "doc_count": 25
+            },
+            {
+              "key": "FIFTH THIRD FINANCIAL CORPORATION",
+              "doc_count": 24
+            },
+            {
+              "key": "ALLY FINANCIAL INC.",
+              "doc_count": 23
+            },
+            {
+              "key": "SoLo Funds Inc.",
+              "doc_count": 21
+            },
+            {
+              "key": "DISCOVER BANK",
+              "doc_count": 20
+            },
+            {
+              "key": "Sezzle Inc.",
+              "doc_count": 20
+            },
+            {
+              "key": "Apple Financing LLC",
+              "doc_count": 19
+            },
+            {
+              "key": "Branch Messenger, Inc.",
+              "doc_count": 19
+            },
+            {
+              "key": "HEARTLAND PAYMENT SYSTEMS INC",
+              "doc_count": 18
+            },
+            {
+              "key": "Global Tel*Link Corporation",
+              "doc_count": 15
+            },
+            {
+              "key": "Zip Co US Inc.",
+              "doc_count": 15
+            },
+            {
+              "key": "AMERICAN EXPRESS COMPANY",
+              "doc_count": 14
+            },
+            {
+              "key": "KEYCORP",
+              "doc_count": 14
+            },
+            {
+              "key": "REGIONS FINANCIAL CORPORATION",
+              "doc_count": 14
+            },
+            {
+              "key": "M&T BANK CORPORATION",
+              "doc_count": 13
+            },
+            {
+              "key": "MONEYGRAM PAYMENT SYSTEMS WORLDWIDE INC",
+              "doc_count": 13
+            },
+            {
+              "key": "Experian Information Solutions Inc.",
+              "doc_count": 12
+            },
+            {
+              "key": "Payward Ventures Inc. dba Kraken",
+              "doc_count": 12
+            },
+            {
+              "key": "Flexible Finance, Inc.",
+              "doc_count": 11
+            },
+            {
+              "key": "B9, Inc.",
+              "doc_count": 10
+            },
+            {
+              "key": "Chime Inc.",
+              "doc_count": 10
+            },
+            {
+              "key": "Mercury Technologies, Inc.",
+              "doc_count": 10
+            },
+            {
+              "key": "Remitly, Inc.",
+              "doc_count": 10
+            },
+            {
+              "key": "SANTANDER HOLDINGS USA, INC.",
+              "doc_count": 10
+            },
+            {
+              "key": "Veem  Inc.",
+              "doc_count": 10
+            },
+            {
+              "key": "ADP Inc.",
+              "doc_count": 9
+            },
+            {
+              "key": "Airtm Inc.",
+              "doc_count": 9
+            },
+            {
+              "key": "BMO BANK NATIONAL ASSOCIATION",
+              "doc_count": 9
+            },
+            {
+              "key": "EQUIFAX, INC.",
+              "doc_count": 9
+            },
+            {
+              "key": "Abra",
+              "doc_count": 8
+            },
+            {
+              "key": "CHARLES SCHWAB CORPORATION, THE",
+              "doc_count": 8
+            },
+            {
+              "key": "McKenzie Management LLC",
+              "doc_count": 8
+            },
+            {
+              "key": "Securus J Holdings, LLC",
+              "doc_count": 8
+            },
+            {
+              "key": "Blackhawk Network Holdings Inc.",
+              "doc_count": 7
+            },
+            {
+              "key": "Tilt Finance, Inc.",
+              "doc_count": 7
+            },
+            {
+              "key": "Bright Capital Inc",
+              "doc_count": 6
+            },
+            {
+              "key": "DApps Platform, Inc.",
+              "doc_count": 6
+            },
+            {
+              "key": "FIRST CITIZENS BANCSHARES, INC.",
+              "doc_count": 6
+            },
+            {
+              "key": "PLAID INC.",
+              "doc_count": 6
+            },
+            {
+              "key": "VYSTAR CREDIT UNION",
+              "doc_count": 6
+            },
+            {
+              "key": "Activehours",
+              "doc_count": 5
+            },
+            {
+              "key": "BILL.COM, LLC",
+              "doc_count": 5
+            },
+            {
+              "key": "GOLDEN 1 CREDIT UNION, THE",
+              "doc_count": 5
+            },
+            {
+              "key": "OPORTUN FINANCIAL CORPORATION",
+              "doc_count": 5
+            },
+            {
+              "key": "Payfare International Inc.",
+              "doc_count": 5
+            },
+            {
+              "key": "SOUTHSTATE BANK CORPORATION",
+              "doc_count": 5
+            },
+            {
+              "key": "UPGRADE, INC.",
+              "doc_count": 5
+            },
+            {
+              "key": "WESTERN UNION COMPANY, THE",
+              "doc_count": 5
+            },
+            {
+              "key": "AMERICA FIRST FEDERAL CREDIT UNION",
+              "doc_count": 4
+            },
+            {
+              "key": "Acorns Grow Incorporated",
+              "doc_count": 4
+            },
+            {
+              "key": "BAM Management US Holdings Inc.",
+              "doc_count": 4
+            },
+            {
+              "key": "Bridge IT, Inc.",
+              "doc_count": 4
+            },
+            {
+              "key": "COLUMBIA BANKING SYSTEM, INC.",
+              "doc_count": 4
+            },
+            {
+              "key": "Comerica",
+              "doc_count": 4
+            },
+            {
+              "key": "Conduent Incorporated",
+              "doc_count": 4
+            },
+            {
+              "key": "Majority USA, LLC",
+              "doc_count": 4
+            },
+            {
+              "key": "Newport Intermediate Inc.",
+              "doc_count": 4
+            },
+            {
+              "key": "Next Financial Inc. dba Copper",
+              "doc_count": 4
+            },
+            {
+              "key": "SUNCOAST CREDIT UNION",
+              "doc_count": 4
+            },
+            {
+              "key": "TRANSUNION INTERMEDIATE HOLDINGS, INC.",
+              "doc_count": 4
+            },
+            {
+              "key": "TRUEBILL, INC",
+              "doc_count": 4
+            },
+            {
+              "key": "Zap Solutions, Inc.",
+              "doc_count": 4
+            },
+            {
+              "key": "eToro USA LLC",
+              "doc_count": 4
+            },
+            {
+              "key": "ASSOCIATED BANC-CORP",
+              "doc_count": 3
+            },
+            {
+              "key": "Bilt Technologies, Inc.",
+              "doc_count": 3
+            },
+            {
+              "key": "Bread Financial Holdings, Inc.",
+              "doc_count": 3
+            },
+            {
+              "key": "Exodus Movement, Inc.",
+              "doc_count": 3
+            },
+            {
+              "key": "FIRSTBANK PUERTO RICO",
+              "doc_count": 3
+            },
+            {
+              "key": "John C. Heath, Attorney at Law, PLLC",
+              "doc_count": 3
+            },
+            {
+              "key": "MOUNTAIN AMERICA FEDERAL CREDIT UNION",
+              "doc_count": 3
+            },
+            {
+              "key": "OLD NATIONAL BANCORP",
+              "doc_count": 3
+            },
+            {
+              "key": "Payactiv, Inc.",
+              "doc_count": 3
+            },
+            {
+              "key": "STATE EMPLOYEES\u2019 CREDIT UNION",
+              "doc_count": 3
+            },
+            {
+              "key": "Self Financial Inc.",
+              "doc_count": 3
+            },
+            {
+              "key": "Synovus Bank",
+              "doc_count": 3
+            },
+            {
+              "key": "Wave Financial USA Inc.",
+              "doc_count": 3
+            },
+            {
+              "key": "ZIONS BANCORPORATION",
+              "doc_count": 3
+            },
+            {
+              "key": "Aero Payments, Inc.",
+              "doc_count": 2
+            },
+            {
+              "key": "American Coradius International LLC",
+              "doc_count": 2
+            },
+            {
+              "key": "Apple Law Group, Inc.",
+              "doc_count": 2
+            },
+            {
+              "key": "Athena Bitcoin Inc",
+              "doc_count": 2
+            },
+            {
+              "key": "BANK OF NEW YORK MELLON CORPORATION, THE",
+              "doc_count": 2
+            },
+            {
+              "key": "BOEING EMPLOYEES' CREDIT UNION",
+              "doc_count": 2
+            },
+            {
+              "key": "CHERRY TECHNOLOGIES INC.",
+              "doc_count": 2
+            },
+            {
+              "key": "CULLEN/FROST BANKERS, INC.",
+              "doc_count": 2
+            },
+            {
+              "key": "CapitalJ Inc. dba Juno",
+              "doc_count": 2
+            },
+            {
+              "key": "Celsius US Holding LLC",
+              "doc_count": 2
+            },
+            {
+              "key": "Colony Brands, Inc.",
+              "doc_count": 2
+            },
+            {
+              "key": "ENCORE CAPITAL GROUP INC.",
+              "doc_count": 2
+            },
+            {
+              "key": "ENOVA INTERNATIONAL, INC.",
+              "doc_count": 2
+            },
+            {
+              "key": "FIRST NATIONAL BANK OF OMAHA",
+              "doc_count": 2
+            },
+            {
+              "key": "FIRST UNITED BANK AND TRUST COMPANY",
+              "doc_count": 2
+            },
+            {
+              "key": "FIRSTBANK",
+              "doc_count": 2
+            },
+            {
+              "key": "FULTON FINANCIAL CORPORATION",
+              "doc_count": 2
+            },
+            {
+              "key": "FourLeaf Federal Credit Union",
+              "doc_count": 2
+            },
+            {
+              "key": "GLOBAL CREDIT UNION",
+              "doc_count": 2
+            },
+            {
+              "key": "Grey Inc",
+              "doc_count": 2
+            },
+            {
+              "key": "Healthcare Finance Direct LLC.",
+              "doc_count": 2
+            },
+            {
+              "key": "Home Loan Center, Inc.",
+              "doc_count": 2
+            },
+            {
+              "key": "Incomm Holdings Inc.",
+              "doc_count": 2
+            },
+            {
+              "key": "Indie Technology DBA Found",
+              "doc_count": 2
+            },
+            {
+              "key": "Ingo Money, Inc.",
+              "doc_count": 2
+            },
+            {
+              "key": "Jim Bottin Enterprises, Inc",
+              "doc_count": 2
+            },
+            {
+              "key": "Kiva Microfunds",
+              "doc_count": 2
+            },
+            {
+              "key": "Lanier Law Firm, LLC",
+              "doc_count": 2
+            },
+            {
+              "key": "LendingUSA",
+              "doc_count": 2
+            },
+            {
+              "key": "MORGAN STANLEY & CO. LLC",
+              "doc_count": 2
+            },
+            {
+              "key": "OPTUM BANK, INC.",
+              "doc_count": 2
+            },
+            {
+              "key": "OneMain Finance Corporation",
+              "doc_count": 2
+            },
+            {
+              "key": "PENTAGON FEDERAL CREDIT UNION",
+              "doc_count": 2
+            },
+            {
+              "key": "Relay Financial (US), Corp.",
+              "doc_count": 2
+            },
+            {
+              "key": "River Financial Inc.",
+              "doc_count": 2
+            },
+            {
+              "key": "SCHOOLSFIRST FEDERAL CREDIT UNION",
+              "doc_count": 2
+            },
+            {
+              "key": "Tesla, Inc.",
+              "doc_count": 2
+            },
+            {
+              "key": "TomoCredit Inc.",
+              "doc_count": 2
+            },
+            {
+              "key": "Trustly, Inc.",
+              "doc_count": 2
+            },
+            {
+              "key": "WEBULL PAY HOLDINGS (US) INC",
+              "doc_count": 2
+            },
+            {
+              "key": "Westlake Services, LLC",
+              "doc_count": 2
+            },
+            {
+              "key": "XOOM CORPORATION",
+              "doc_count": 2
+            },
+            {
+              "key": "208 Capital Holdings LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "ACI Worldwide, Corp.",
+              "doc_count": 1
+            },
+            {
+              "key": "APPLE FINANCIAL HOLDINGS, INC.",
+              "doc_count": 1
+            },
+            {
+              "key": "ARVEST BANK GROUP, INC.",
+              "doc_count": 1
+            },
+            {
+              "key": "AXOS FINANCIAL, INC.",
+              "doc_count": 1
+            },
+            {
+              "key": "AppFolio, Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "Atlantic Union Bankshares, Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "Ava Finance, Inc",
+              "doc_count": 1
+            },
+            {
+              "key": "BANKMOBILE TECHNOLOGIES, INC",
+              "doc_count": 1
+            },
+            {
+              "key": "BANKUNITED, NATIONAL ASSOCIATION",
+              "doc_count": 1
+            },
+            {
+              "key": "BANNER CORPORATION",
+              "doc_count": 1
+            },
+            {
+              "key": "BARCLAYS BANK DELAWARE",
+              "doc_count": 1
+            },
+            {
+              "key": "BOK FINANCIAL CORP",
+              "doc_count": 1
+            },
+            {
+              "key": "Bakkt Opco Holdings, LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "Betterment LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "BitGo Holdings, Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "Bitstamp USA, Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "CCF Intermediate Holdings LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "CIBC BANCORP USA INC.",
+              "doc_count": 1
+            },
+            {
+              "key": "COMMERCE BANK",
+              "doc_count": 1
+            },
+            {
+              "key": "COMMUNITY FINANCIAL SYSTEM, INC.",
+              "doc_count": 1
+            },
+            {
+              "key": "Castle Rock Mortgage, LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "Checkbook Inc",
+              "doc_count": 1
+            },
+            {
+              "key": "Coinme Holdings, Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "Collections Acquisition Company, Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "Consumer Adjustment Company Incorporated",
+              "doc_count": 1
+            },
+            {
+              "key": "Credit Fresh Holdings Inc",
+              "doc_count": 1
+            },
+            {
+              "key": "Creditly Corp.",
+              "doc_count": 1
+            },
+            {
+              "key": "Credova Holdings Inc",
+              "doc_count": 1
+            },
+            {
+              "key": "Divergent Consumer Services",
+              "doc_count": 1
+            },
+            {
+              "key": "EVERBANK, NATIONAL ASSOCIATION",
+              "doc_count": 1
+            },
+            {
+              "key": "EdFinancial Services",
+              "doc_count": 1
+            },
+            {
+              "key": "Entrata Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "Exto Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "FIRST HAWAIIAN, INC.",
+              "doc_count": 1
+            },
+            {
+              "key": "FIRST INTERSTATE BANCSYSTEM, INC.",
+              "doc_count": 1
+            },
+            {
+              "key": "FIRST TECHNOLOGY FEDERAL CREDIT UNION",
+              "doc_count": 1
+            },
+            {
+              "key": "Fidelity National Information Services, Inc. (FNIS)",
+              "doc_count": 1
+            },
+            {
+              "key": "First Title & Escrow, Inc",
+              "doc_count": 1
+            },
+            {
+              "key": "FlexShopper, Inc",
+              "doc_count": 1
+            },
+            {
+              "key": "FloatMe Corp.",
+              "doc_count": 1
+            },
+            {
+              "key": "FundFlare LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "GETM INCORPORATED",
+              "doc_count": 1
+            },
+            {
+              "key": "GREENSKY OPERATIONS, LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "GVA Holdings, LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "Giggle Finance Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "Glacier Bancorp Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "Greenlight Financial Technology, Inc",
+              "doc_count": 1
+            },
+            {
+              "key": "HANCOCK WHITNEY BANK",
+              "doc_count": 1
+            },
+            {
+              "key": "HEARTLAND FINANCIAL USA, INC.",
+              "doc_count": 1
+            },
+            {
+              "key": "HSBC NORTH AMERICA HOLDINGS INC.",
+              "doc_count": 1
+            },
+            {
+              "key": "Home Approvals Direct, Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "IDAHO CENTRAL CREDIT UNION",
+              "doc_count": 1
+            },
+            {
+              "key": "JMD,LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "January Technologies, Inc",
+              "doc_count": 1
+            },
+            {
+              "key": "Kabompo Holdings, Ltd.",
+              "doc_count": 1
+            },
+            {
+              "key": "Kikoff Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "Klover Holdings, Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "LD Settlement Services, LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "LEXISNEXIS",
+              "doc_count": 1
+            },
+            {
+              "key": "Lincoln Financial Services",
+              "doc_count": 1
+            },
+            {
+              "key": "Linden Research, Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "MIDFIRST BANK",
+              "doc_count": 1
+            },
+            {
+              "key": "MILLS LTD. dba Credit Bureau of Klamath County",
+              "doc_count": 1
+            },
+            {
+              "key": "Marlette Funding, LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "Mountain Run Solutions, LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "Mr. Cooper Group Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "NEW YORK COMMUNITY BANCORP INC",
+              "doc_count": 1
+            },
+            {
+              "key": "NORTHWEST BANCSHARES INC",
+              "doc_count": 1
+            },
+            {
+              "key": "National Credit Adjusters, LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "No Limits Access",
+              "doc_count": 1
+            },
+            {
+              "key": "Novo Platform Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "OCEANFIRST FINANCIAL CORP.",
+              "doc_count": 1
+            },
+            {
+              "key": "OKX INC.",
+              "doc_count": 1
+            },
+            {
+              "key": "PRIMAVERA FINANCIAL, INC.",
+              "doc_count": 1
+            },
+            {
+              "key": "PROSPERITY BANCSHARES, INC.",
+              "doc_count": 1
+            },
+            {
+              "key": "Paxful Holdings, Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "PayFiniti, LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "PayNearMe MT, Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "Paysend US LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "Plastiq Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "Plastyc, Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "Pomelo Technology US Inc",
+              "doc_count": 1
+            },
+            {
+              "key": "Prosper Marketplace, Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "Quick Bridge Funding, LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "RANDOLPH-BROOKS FEDERAL CREDIT UNION",
+              "doc_count": 1
+            },
+            {
+              "key": "RENASANT CORPORATION",
+              "doc_count": 1
+            },
+            {
+              "key": "Resurgent Capital Services L.P.",
+              "doc_count": 1
+            },
+            {
+              "key": "River City Finance Co., Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "SAN DIEGO COUNTY CREDIT UNION",
+              "doc_count": 1
+            },
+            {
+              "key": "SM Law, PC",
+              "doc_count": 1
+            },
+            {
+              "key": "Security Credit Services, LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "ShoulderTap Technologies, Inc. d/b/a Fizz",
+              "doc_count": 1
+            },
+            {
+              "key": "Source Receivables Management LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "TRANSCARD, LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "TapTap Send Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "The Zellman Group, LLC",
+              "doc_count": 1
+            },
+            {
+              "key": "TradeStation Group, Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "Transform Credit Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "TrueAccord Corp.",
+              "doc_count": 1
+            },
+            {
+              "key": "Upstart Holdings, Inc.",
+              "doc_count": 1
+            },
+            {
+              "key": "WAFD BANK",
+              "doc_count": 1
+            },
+            {
+              "key": "WEBSTER BANK, NATIONAL ASSOCIATION",
+              "doc_count": 1
+            },
+            {
+              "key": "WESTERN ALLIANCE BANCORPORATION",
+              "doc_count": 1
+            },
+            {
+              "key": "WorldRemit Corp.",
+              "doc_count": 1
+            }
+          ]
+        }
+      },
+      "state": {
+        "doc_count": 23063,
+        "state": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "CA",
+              "doc_count": 2796
+            },
+            {
+              "key": "TX",
+              "doc_count": 2160
+            },
+            {
+              "key": "FL",
+              "doc_count": 1786
+            },
+            {
+              "key": "NY",
+              "doc_count": 1479
+            },
+            {
+              "key": "GA",
+              "doc_count": 1231
+            },
+            {
+              "key": "IL",
+              "doc_count": 956
+            },
+            {
+              "key": "PA",
+              "doc_count": 882
+            },
+            {
+              "key": "NC",
+              "doc_count": 741
+            },
+            {
+              "key": "OH",
+              "doc_count": 687
+            },
+            {
+              "key": "VA",
+              "doc_count": 667
+            },
+            {
+              "key": "NJ",
+              "doc_count": 655
+            },
+            {
+              "key": "MI",
+              "doc_count": 622
+            },
+            {
+              "key": "MD",
+              "doc_count": 533
+            },
+            {
+              "key": "AZ",
+              "doc_count": 480
+            },
+            {
+              "key": "SC",
+              "doc_count": 452
+            },
+            {
+              "key": "MA",
+              "doc_count": 419
+            },
+            {
+              "key": "TN",
+              "doc_count": 411
+            },
+            {
+              "key": "WA",
+              "doc_count": 392
+            },
+            {
+              "key": "AL",
+              "doc_count": 366
+            },
+            {
+              "key": "LA",
+              "doc_count": 366
+            },
+            {
+              "key": "MO",
+              "doc_count": 360
+            },
+            {
+              "key": "CO",
+              "doc_count": 347
+            },
+            {
+              "key": "IN",
+              "doc_count": 313
+            },
+            {
+              "key": "MN",
+              "doc_count": 313
+            },
+            {
+              "key": "NV",
+              "doc_count": 303
+            },
+            {
+              "key": "OR",
+              "doc_count": 239
+            },
+            {
+              "key": "OK",
+              "doc_count": 225
+            },
+            {
+              "key": "MS",
+              "doc_count": 220
+            },
+            {
+              "key": "WI",
+              "doc_count": 205
+            },
+            {
+              "key": "KY",
+              "doc_count": 187
+            },
+            {
+              "key": "CT",
+              "doc_count": 184
+            },
+            {
+              "key": "AR",
+              "doc_count": 166
+            },
+            {
+              "key": "UT",
+              "doc_count": 134
+            },
+            {
+              "key": "IA",
+              "doc_count": 126
+            },
+            {
+              "key": "DC",
+              "doc_count": 109
+            },
+            {
+              "key": "DE",
+              "doc_count": 109
+            },
+            {
+              "key": "KS",
+              "doc_count": 109
+            },
+            {
+              "key": "WV",
+              "doc_count": 98
+            },
+            {
+              "key": "NE",
+              "doc_count": 80
+            },
+            {
+              "key": "NM",
+              "doc_count": 80
+            },
+            {
+              "key": "ID",
+              "doc_count": 74
+            },
+            {
+              "key": "HI",
+              "doc_count": 69
+            },
+            {
+              "key": "RI",
+              "doc_count": 58
+            },
+            {
+              "key": "WY",
+              "doc_count": 56
+            },
+            {
+              "key": "MT",
+              "doc_count": 54
+            },
+            {
+              "key": "NH",
+              "doc_count": 54
+            },
+            {
+              "key": "ME",
+              "doc_count": 37
+            },
+            {
+              "key": "ND",
+              "doc_count": 34
+            },
+            {
+              "key": "AK",
+              "doc_count": 33
+            },
+            {
+              "key": "PR",
+              "doc_count": 22
+            },
+            {
+              "key": "SD",
+              "doc_count": 18
+            },
+            {
+              "key": "VT",
+              "doc_count": 12
+            },
+            {
+              "key": "VI",
+              "doc_count": 5
+            },
+            {
+              "key": "AE",
+              "doc_count": 3
+            },
+            {
+              "key": "GU",
+              "doc_count": 2
+            },
+            {
+              "key": "UNITED STATES MINOR OUTLYING ISLANDS",
+              "doc_count": 2
+            },
+            {
+              "key": "AP",
+              "doc_count": 1
+            }
+          ]
+        }
+      },
+      "company_public_response": {
+        "doc_count": 23063,
+        "company_public_response": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "Company has responded to the consumer and the CFPB and chooses not to provide a public response",
+              "doc_count": 1750
+            },
+            {
+              "key": "Company believes it acted appropriately as authorized by contract or law",
+              "doc_count": 156
+            },
+            {
+              "key": "Company believes the complaint provided an opportunity to answer consumer's questions",
+              "doc_count": 39
+            },
+            {
+              "key": "Company believes complaint caused principally by actions of third party outside the control or direction of the company",
+              "doc_count": 19
+            },
+            {
+              "key": "Company believes complaint is the result of an isolated error",
+              "doc_count": 8
+            },
+            {
+              "key": "Company believes the complaint is the result of a misunderstanding",
+              "doc_count": 8
+            },
+            {
+              "key": "Company believes complaint represents an opportunity for improvement to better serve consumers",
+              "doc_count": 4
+            },
+            {
+              "key": "Company disputes the facts presented in the complaint",
+              "doc_count": 3
+            }
+          ]
+        }
+      },
+      "tags": {
+        "doc_count": 23063,
+        "tags": {
+          "doc_count_error_upper_bound": 0,
+          "sum_other_doc_count": 0,
+          "buckets": [
+            {
+              "key": "Servicemember",
+              "doc_count": 1665
+            },
+            {
+              "key": "Older American",
+              "doc_count": 875
+            },
+            {
+              "key": "Older American, Servicemember",
+              "doc_count": 213
+            }
+          ]
+        }
+      }
+    },
+    "_meta": {
+      "license": "CC0",
+      "last_updated": "2026-12-06T12:00:00-05:00",
+      "last_indexed": "2026-12-06T12:00:00-05:00",
+      "total_record_count": 19686396,
+      "is_data_stale": false,
+      "has_data_issue": false,
+      "break_points": {
+        "2": [
+          1.0,
+          "9996975"
+        ],
+        "3": [
+          1.0,
+          "9994786"
+        ],
+        "4": [
+          1.0,
+          "9990386"
+        ],
+        "5": [
+          1.0,
+          "9987290"
+        ],
+        "6": [
+          1.0,
+          "9985637"
+        ],
+        "7": [
+          1.0,
+          "9984935"
+        ],
+        "8": [
+          1.0,
+          "9984618"
+        ],
+        "9": [
+          1.0,
+          "9983959"
+        ],
+        "10": [
+          1.0,
+          "9982876"
+        ],
+        "11": [
+          1.0,
+          "9982559"
+        ],
+        "12": [
+          1.0,
+          "9981161"
+        ],
+        "13": [
+          1.0,
+          "9975556"
+        ],
+        "14": [
+          1.0,
+          "9975082"
+        ],
+        "15": [
+          1.0,
+          "9973861"
+        ],
+        "16": [
+          1.0,
+          "9969804"
+        ],
+        "17": [
+          1.0,
+          "9968178"
+        ],
+        "18": [
+          1.0,
+          "9963069"
+        ],
+        "19": [
+          1.0,
+          "9962402"
+        ],
+        "20": [
+          1.0,
+          "9960605"
+        ],
+        "21": [
+          1.0,
+          "9960215"
+        ],
+        "22": [
+          1.0,
+          "9959379"
+        ],
+        "23": [
+          1.0,
+          "9958752"
+        ],
+        "24": [
+          1.0,
+          "9955276"
+        ],
+        "25": [
+          1.0,
+          "9953413"
+        ],
+        "26": [
+          1.0,
+          "9951742"
+        ],
+        "27": [
+          1.0,
+          "9950132"
+        ],
+        "28": [
+          1.0,
+          "9949486"
+        ],
+        "29": [
+          1.0,
+          "9948857"
+        ],
+        "30": [
+          1.0,
+          "9948340"
+        ],
+        "31": [
+          1.0,
+          "9947099"
+        ],
+        "32": [
+          1.0,
+          "9940488"
+        ],
+        "33": [
+          1.0,
+          "9939211"
+        ],
+        "34": [
+          1.0,
+          "9937800"
+        ],
+        "35": [
+          1.0,
+          "9937733"
+        ],
+        "36": [
+          1.0,
+          "9936938"
+        ],
+        "37": [
+          1.0,
+          "9936767"
+        ],
+        "38": [
+          1.0,
+          "9931596"
+        ],
+        "39": [
+          1.0,
+          "9928343"
+        ],
+        "40": [
+          1.0,
+          "9927437"
+        ],
+        "41": [
+          1.0,
+          "9926715"
+        ],
+        "42": [
+          1.0,
+          "9925254"
+        ],
+        "43": [
+          1.0,
+          "9924538"
+        ],
+        "44": [
+          1.0,
+          "9923309"
+        ],
+        "45": [
+          1.0,
+          "9921546"
+        ],
+        "46": [
+          1.0,
+          "9916006"
+        ],
+        "47": [
+          1.0,
+          "9911207"
+        ],
+        "48": [
+          1.0,
+          "9909788"
+        ],
+        "49": [
+          1.0,
+          "9908653"
+        ],
+        "50": [
+          1.0,
+          "9908087"
+        ],
+        "51": [
+          1.0,
+          "9906032"
+        ],
+        "52": [
+          1.0,
+          "9902515"
+        ],
+        "53": [
+          1.0,
+          "9902338"
+        ],
+        "54": [
+          1.0,
+          "9901397"
+        ],
+        "55": [
+          1.0,
+          "9898394"
+        ],
+        "56": [
+          1.0,
+          "9893328"
+        ],
+        "57": [
+          1.0,
+          "9893170"
+        ],
+        "58": [
+          1.0,
+          "9891353"
+        ],
+        "59": [
+          1.0,
+          "9885080"
+        ],
+        "60": [
+          1.0,
+          "9883448"
+        ],
+        "61": [
+          1.0,
+          "9882965"
+        ],
+        "62": [
+          1.0,
+          "9881034"
+        ],
+        "63": [
+          1.0,
+          "9879520"
+        ],
+        "64": [
+          1.0,
+          "9877943"
+        ],
+        "65": [
+          1.0,
+          "9877679"
+        ],
+        "66": [
+          1.0,
+          "9876925"
+        ],
+        "67": [
+          1.0,
+          "9875618"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "jan2025spikecallout",
+  "position": {
+    "x": 28,
+    "y": 230,
+    "z": 11000,
+    "width": 1384,
+    "height": 75
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Jan 2025 vs Dec 2024: +2,823 complaints (+446.68%). Block: transaction problems +638; fraud/scam +423.",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "color": "#233B59"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "These two pairs contributed 37.58% of the increase. Fixed-period annotation; year slicer does not recalculate this text.",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#526273"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

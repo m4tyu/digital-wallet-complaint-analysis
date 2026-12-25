@@ -1,0 +1,49 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "b29963fd226a46629753",
+  "position": {
+    "x": 28,
+    "y": 12,
+    "z": 10000,
+    "width": 1384,
+    "height": 76
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Digital wallet | Response performance",
+                    "textStyle": {
+                      "fontSize": "24pt",
+                      "fontFamily": "Segoe UI Semibold",
+                      "color": "#233B59"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "CFPB published complaints | 2024-2025 | Snapshot: December 7, 2026",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#526273"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "isHidden": true
+}

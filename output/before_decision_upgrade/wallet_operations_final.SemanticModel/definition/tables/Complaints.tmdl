@@ -1,0 +1,195 @@
+table Complaints
+	lineageTag: 9748d0c1-5fa1-4405-98a6-a61e4a5f5365
+
+	measure 'Total Complaints' = COUNTROWS(Complaints)
+		formatString: 0
+		lineageTag: 444529d3-49be-4080-84ac-04f7f80d36d6
+
+	measure 'Unique Complaint IDs' = DISTINCTCOUNT(Complaints[Complaint ID])
+		formatString: 0
+		lineageTag: a3ac9b07-d72c-49aa-adad-58794e21d630
+
+	measure 'Timely Complaints' =
+			
+			CALCULATE(
+			    [Total Complaints],
+			    Complaints[Timely response?] = "Yes"
+			)
+		formatString: 0
+		lineageTag: a6768fd8-52d4-4e51-b8ab-5314f6f4c53b
+
+	measure 'Late Complaints' =
+			
+			CALCULATE(
+			    [Total Complaints],
+			    Complaints[Timely response?] = "No"
+			)
+		formatString: 0
+		lineageTag: ca110369-e998-4909-a856-2186cc2893f6
+
+	measure 'Timely Response %' =
+			
+			DIVIDE(
+			    [Timely Complaints],
+			    [Timely Complaints] + [Late Complaints]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1bdbd824-a37f-4200-8a4d-40a7e31711af
+
+	measure 'Leading Issue Complaints' = CALCULATE([Total Complaints], Complaints[Issue] = "Unauthorized transactions or other transaction problem")
+		formatString: #,0
+
+	measure 'Leading Issue Share' = DIVIDE([Leading Issue Complaints], CALCULATE([Total Complaints], REMOVEFILTERS(Complaints[Issue])))
+		formatString: 0.00%
+
+	measure 'Late Response Rate' = DIVIDE([Late Complaints], [Timely Complaints] + [Late Complaints])
+		formatString: 0.00%
+
+	column 'Date received'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d57eab06-9f8f-4ef4-8d60-3a2bfa1a594d
+		summarizeBy: none
+		sourceColumn: Date received
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Product
+		dataType: string
+		lineageTag: 785877eb-fd79-4ac5-b6af-c016b4ccf12a
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-product
+		dataType: string
+		lineageTag: dc85deac-0d73-4cdb-890f-b0d76c10550f
+		summarizeBy: none
+		sourceColumn: Sub-product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Issue
+		dataType: string
+		lineageTag: dec77674-a1ba-482f-9031-e477411888a1
+		summarizeBy: none
+		sourceColumn: Issue
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-issue
+		dataType: string
+		lineageTag: a978759b-0df7-4578-a90d-877dc3ec84ff
+		summarizeBy: none
+		sourceColumn: Sub-issue
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Company public response'
+		dataType: string
+		lineageTag: 269cd609-801d-43eb-8130-ba01cf04ef12
+		summarizeBy: none
+		sourceColumn: Company public response
+
+		annotation SummarizationSetBy = Automatic
+
+	column Company
+		dataType: string
+		lineageTag: dc600df7-ccd7-4d5d-bdea-f40e9fb2904f
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 2df07be9-c722-4fcb-9cbc-67003e8439b0
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ZIP code'
+		dataType: string
+		lineageTag: d109efba-0b4c-44a3-8b45-840c193131f7
+		summarizeBy: none
+		sourceColumn: ZIP code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tags
+		dataType: string
+		lineageTag: db5730c5-f303-42b4-bc1f-0bfbde1d9a9e
+		summarizeBy: none
+		sourceColumn: Tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Submitted via'
+		dataType: string
+		lineageTag: eb2052f1-a77b-4984-9cdc-f4c869cb252b
+		summarizeBy: none
+		sourceColumn: Submitted via
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date sent to company'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c9e75a61-6d1a-4d57-805e-60de25ec532c
+		summarizeBy: none
+		sourceColumn: Date sent to company
+
+		variation Variation
+			isDefault
+			relationship: a77afcca-e0af-46ca-a1ab-305e948b6498
+			defaultHierarchy: LocalDateTable_32cee90c-34a9-40d0-be0b-307376ed10c6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Company response to consumer'
+		dataType: string
+		lineageTag: 8988dd7c-47b3-46c7-a340-4e89b2c6a0b9
+		summarizeBy: none
+		sourceColumn: Company response to consumer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timely response?'
+		dataType: string
+		lineageTag: 828518b6-53de-4fc9-8c0c-1a2d8994c7c5
+		summarizeBy: none
+		sourceColumn: Timely response?
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Complaint ID'
+		dataType: string
+		lineageTag: 2288f38b-8e41-46fb-91ec-1793a97c96c6
+		summarizeBy: none
+		sourceColumn: Complaint ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Complaints = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\Lenovo\OneDrive\Documents\ChatGPT\Analysis Project\data\raw\digital_wallet_2024_2025.csv"), [Delimiter = ",", Columns = 15, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Extracted first characters" = Table.TransformColumns(#"Promoted headers", {{"Date sent to company", each Text.Start(_, 10), type text}}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Extracted first characters", {{"Date sent to company", type date}}),
+				  #"Extracted first characters 2" = Table.TransformColumns(#"Changed column type", {{"Date received", each Text.Start(_, 10), type text}}),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Extracted first characters 2", {{"Date received", type datetime
+				}}),
+				  #"Changed column type 2" = Table.TransformColumnTypes(#"Changed column type 1", {{"Date received", type date}})
+				in
+				  #"Changed column type 2"
+
+	annotation PBI_ResultType = Table
+

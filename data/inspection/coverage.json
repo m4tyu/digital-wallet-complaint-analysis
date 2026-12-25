@@ -1,0 +1,580 @@
+{
+  "retrieved_at_utc": "2026-12-07T04:42:27.425544+00:00",
+  "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/?date_received_min=2024-01-01&date_received_max=2025-12-31&format=csv&product=Money+transfer%2C+virtual+currency%2C+or+money+service%E2%80%A2Mobile+or+digital+wallet",
+  "sha256": "349570b33bb7bd7539d361066934b553d58cb434176472ca6fd65b6955167e3b",
+  "rows": 23063,
+  "unique_ids": 23063,
+  "min_date": "2024-01-01",
+  "max_date": "2025-12-31",
+  "monthly_counts": {
+    "2024-01": 471,
+    "2024-02": 468,
+    "2024-03": 497,
+    "2024-04": 417,
+    "2024-05": 456,
+    "2024-06": 433,
+    "2024-07": 490,
+    "2024-08": 578,
+    "2024-09": 471,
+    "2024-10": 502,
+    "2024-11": 498,
+    "2024-12": 632,
+    "2025-01": 3455,
+    "2025-02": 1319,
+    "2025-03": 1063,
+    "2025-04": 1034,
+    "2025-05": 1062,
+    "2025-06": 1082,
+    "2025-07": 1296,
+    "2025-08": 1347,
+    "2025-09": 1178,
+    "2025-10": 1356,
+    "2025-11": 1295,
+    "2025-12": 1663
+  },
+  "year_counts": {
+    "2024": 5913,
+    "2025": 17150
+  },
+  "company_counts": {
+    "Block, Inc.": 8723,
+    "Paypal Holdings, Inc": 6387,
+    "Early Warning Services, LLC": 1758,
+    "Chime Financial Inc": 1008,
+    "JPMORGAN CHASE & CO.": 822,
+    "WELLS FARGO & COMPANY": 705,
+    "BANK OF AMERICA, NATIONAL ASSOCIATION": 455,
+    "ROBINHOOD MARKETS INC.": 369,
+    "Coinbase, Inc.": 195,
+    "Google Compare Credit Cards Inc.": 139,
+    "CAPITAL ONE FINANCIAL CORPORATION": 133,
+    "NAVY FEDERAL CREDIT UNION": 129,
+    "TransferWise Ltd": 106,
+    "Skrill USA, Inc.": 106,
+    "PNC Bank N.A.": 95,
+    "SYNCHRONY FINANCIAL": 84,
+    "SOFI TECHNOLOGIES, INC.": 84,
+    "Klarna AB": 68,
+    "U.S. BANCORP": 63,
+    "Credit Karma, LLC": 62,
+    "TD BANK US HOLDING COMPANY": 58,
+    "CITIBANK, N.A.": 50,
+    "GOLDMAN SACHS BANK USA": 48,
+    "UNITED SERVICES AUTOMOBILE ASSOCIATION": 44,
+    "TRUIST FINANCIAL CORPORATION": 44,
+    "Meta Payments Inc.": 42,
+    "Affirm Holdings, Inc": 40,
+    "FinCo Services Inc DBA Current": 40,
+    "Foris DAX, Inc.": 39,
+    "MoneyLion Inc.": 37,
+    "Winklevoss Exchange LLC": 35,
+    "Albert Corporation": 33,
+    "CITIZENS FINANCIAL GROUP, INC.": 32,
+    "HUNTINGTON NATIONAL BANK, THE": 32,
+    "FISERV FINXACT CORE": 30,
+    "Revolut Technologies Inc.": 30,
+    "Netspend Corporation": 29,
+    "Mercari, Inc.": 28,
+    "Blockchain.com, Inc.": 28,
+    "Dave Operating, LLC": 28,
+    "DailyPay, Inc": 25,
+    "FIFTH THIRD FINANCIAL CORPORATION": 24,
+    "ALLY FINANCIAL INC.": 23,
+    "SoLo Funds Inc.": 21,
+    "DISCOVER BANK": 20,
+    "Sezzle Inc.": 20,
+    "Branch Messenger, Inc.": 19,
+    "Apple Financing LLC": 19,
+    "HEARTLAND PAYMENT SYSTEMS INC": 18,
+    "Zip Co US Inc.": 15,
+    "Global Tel*Link Corporation": 15,
+    "REGIONS FINANCIAL CORPORATION": 14,
+    "AMERICAN EXPRESS COMPANY": 14,
+    "KEYCORP": 14,
+    "M&T BANK CORPORATION": 13,
+    "MONEYGRAM PAYMENT SYSTEMS WORLDWIDE INC": 13,
+    "Experian Information Solutions Inc.": 12,
+    "Payward Ventures Inc. dba Kraken": 12,
+    "Flexible Finance, Inc.": 11,
+    "SANTANDER HOLDINGS USA, INC.": 10,
+    "Chime Inc.": 10,
+    "Mercury Technologies, Inc.": 10,
+    "Remitly, Inc.": 10,
+    "B9, Inc.": 10,
+    "Veem  Inc.": 10,
+    "EQUIFAX, INC.": 9,
+    "BMO BANK NATIONAL ASSOCIATION": 9,
+    "Airtm Inc.": 9,
+    "ADP Inc.": 9,
+    "McKenzie Management LLC": 8,
+    "CHARLES SCHWAB CORPORATION, THE": 8,
+    "Securus J Holdings, LLC": 8,
+    "Abra": 8,
+    "Tilt Finance, Inc.": 7,
+    "Blackhawk Network Holdings Inc.": 7,
+    "PLAID INC.": 6,
+    "FIRST CITIZENS BANCSHARES, INC.": 6,
+    "Bright Capital Inc": 6,
+    "DApps Platform, Inc.": 6,
+    "VYSTAR CREDIT UNION": 6,
+    "Payfare International Inc.": 5,
+    "SOUTHSTATE BANK CORPORATION": 5,
+    "OPORTUN FINANCIAL CORPORATION": 5,
+    "WESTERN UNION COMPANY, THE": 5,
+    "BILL.COM, LLC": 5,
+    "Activehours": 5,
+    "GOLDEN 1 CREDIT UNION, THE": 5,
+    "UPGRADE, INC.": 5,
+    "Comerica": 4,
+    "TRANSUNION INTERMEDIATE HOLDINGS, INC.": 4,
+    "eToro USA LLC": 4,
+    "Conduent Incorporated": 4,
+    "Next Financial Inc. dba Copper": 4,
+    "AMERICA FIRST FEDERAL CREDIT UNION": 4,
+    "Newport Intermediate Inc.": 4,
+    "Majority USA, LLC": 4,
+    "TRUEBILL, INC": 4,
+    "Bridge IT, Inc.": 4,
+    "BAM Management US Holdings Inc.": 4,
+    "SUNCOAST CREDIT UNION": 4,
+    "Zap Solutions, Inc.": 4,
+    "COLUMBIA BANKING SYSTEM, INC.": 4,
+    "Acorns Grow Incorporated": 4,
+    "Synovus Bank": 3,
+    "ZIONS BANCORPORATION": 3,
+    "FIRSTBANK PUERTO RICO": 3,
+    "Bread Financial Holdings, Inc.": 3,
+    "Wave Financial USA Inc.": 3,
+    "Exodus Movement, Inc.": 3,
+    "Bilt Technologies, Inc.": 3,
+    "ASSOCIATED BANC-CORP": 3,
+    "STATE EMPLOYEES\u2019 CREDIT UNION": 3,
+    "John C. Heath, Attorney at Law, PLLC": 3,
+    "Payactiv, Inc.": 3,
+    "Self Financial Inc.": 3,
+    "MOUNTAIN AMERICA FEDERAL CREDIT UNION": 3,
+    "OLD NATIONAL BANCORP": 3,
+    "FULTON FINANCIAL CORPORATION": 2,
+    "XOOM CORPORATION": 2,
+    "FIRSTBANK": 2,
+    "LendingUSA": 2,
+    "FourLeaf Federal Credit Union": 2,
+    "SCHOOLSFIRST FEDERAL CREDIT UNION": 2,
+    "Healthcare Finance Direct LLC.": 2,
+    "Tesla, Inc.": 2,
+    "CULLEN/FROST BANKERS, INC.": 2,
+    "TomoCredit Inc.": 2,
+    "Indie Technology DBA Found": 2,
+    "OneMain Finance Corporation": 2,
+    "CapitalJ Inc. dba Juno": 2,
+    "FIRST NATIONAL BANK OF OMAHA": 2,
+    "Incomm Holdings Inc.": 2,
+    "American Coradius International LLC": 2,
+    "Colony Brands, Inc.": 2,
+    "BANK OF NEW YORK MELLON CORPORATION, THE": 2,
+    "Home Loan Center, Inc.": 2,
+    "ENOVA INTERNATIONAL, INC.": 2,
+    "PENTAGON FEDERAL CREDIT UNION": 2,
+    "ENCORE CAPITAL GROUP INC.": 2,
+    "WEBULL PAY HOLDINGS (US) INC": 2,
+    "GLOBAL CREDIT UNION": 2,
+    "OPTUM BANK, INC.": 2,
+    "Athena Bitcoin Inc": 2,
+    "Grey Inc": 2,
+    "Celsius US Holding LLC": 2,
+    "BOEING EMPLOYEES' CREDIT UNION": 2,
+    "Ingo Money, Inc.": 2,
+    "Jim Bottin Enterprises, Inc": 2,
+    "Westlake Services, LLC": 2,
+    "CHERRY TECHNOLOGIES INC.": 2,
+    "FIRST UNITED BANK AND TRUST COMPANY": 2,
+    "Trustly, Inc.": 2,
+    "Relay Financial (US), Corp.": 2,
+    "Kiva Microfunds": 2,
+    "Apple Law Group, Inc.": 2,
+    "MORGAN STANLEY & CO. LLC": 2,
+    "River Financial Inc.": 2,
+    "Aero Payments, Inc.": 2,
+    "Lanier Law Firm, LLC": 2,
+    "NORTHWEST BANCSHARES INC": 1,
+    "WAFD BANK": 1,
+    "BARCLAYS BANK DELAWARE": 1,
+    "BOK FINANCIAL CORP": 1,
+    "GVA Holdings, LLC": 1,
+    "GREENSKY OPERATIONS, LLC": 1,
+    "Castle Rock Mortgage, LLC": 1,
+    "FIRST TECHNOLOGY FEDERAL CREDIT UNION": 1,
+    "TRANSCARD, LLC": 1,
+    "Kabompo Holdings, Ltd.": 1,
+    "HSBC NORTH AMERICA HOLDINGS INC.": 1,
+    "MILLS LTD. dba Credit Bureau of Klamath County": 1,
+    "HEARTLAND FINANCIAL USA, INC.": 1,
+    "AppFolio, Inc.": 1,
+    "PayNearMe MT, Inc.": 1,
+    "WEBSTER BANK, NATIONAL ASSOCIATION": 1,
+    "First Title & Escrow, Inc": 1,
+    "BANKUNITED, NATIONAL ASSOCIATION": 1,
+    "January Technologies, Inc": 1,
+    "Mountain Run Solutions, LLC": 1,
+    "Paysend US LLC": 1,
+    "Upstart Holdings, Inc.": 1,
+    "Novo Platform Inc.": 1,
+    "CIBC BANCORP USA INC.": 1,
+    "GETM INCORPORATED": 1,
+    "Credova Holdings Inc": 1,
+    "BANKMOBILE TECHNOLOGIES, INC": 1,
+    "Plastyc, Inc.": 1,
+    "Quick Bridge Funding, LLC": 1,
+    "Lincoln Financial Services": 1,
+    "Coinme Holdings, Inc.": 1,
+    "The Zellman Group, LLC": 1,
+    "BitGo Holdings, Inc.": 1,
+    "APPLE FINANCIAL HOLDINGS, INC.": 1,
+    "SAN DIEGO COUNTY CREDIT UNION": 1,
+    "Credit Fresh Holdings Inc": 1,
+    "EdFinancial Services": 1,
+    "JMD,LLC": 1,
+    "OCEANFIRST FINANCIAL CORP.": 1,
+    "TapTap Send Inc.": 1,
+    "Fidelity National Information Services, Inc. (FNIS)": 1,
+    "Transform Credit Inc.": 1,
+    "COMMUNITY FINANCIAL SYSTEM, INC.": 1,
+    "Consumer Adjustment Company Incorporated": 1,
+    "MIDFIRST BANK": 1,
+    "EVERBANK, NATIONAL ASSOCIATION": 1,
+    "Collections Acquisition Company, Inc.": 1,
+    "AXOS FINANCIAL, INC.": 1,
+    "Prosper Marketplace, Inc.": 1,
+    "River City Finance Co., Inc.": 1,
+    "Klover Holdings, Inc.": 1,
+    "Divergent Consumer Services": 1,
+    "ACI Worldwide, Corp.": 1,
+    "IDAHO CENTRAL CREDIT UNION": 1,
+    "FIRST HAWAIIAN, INC.": 1,
+    "TradeStation Group, Inc.": 1,
+    "FundFlare LLC": 1,
+    "ARVEST BANK GROUP, INC.": 1,
+    "LEXISNEXIS": 1,
+    "FlexShopper, Inc": 1,
+    "BANNER CORPORATION": 1,
+    "Entrata Inc.": 1,
+    "TrueAccord Corp.": 1,
+    "FIRST INTERSTATE BANCSYSTEM, INC.": 1,
+    "No Limits Access": 1,
+    "National Credit Adjusters, LLC": 1,
+    "Betterment LLC": 1,
+    "Mr. Cooper Group Inc.": 1,
+    "COMMERCE BANK": 1,
+    "LD Settlement Services, LLC": 1,
+    "OKX INC.": 1,
+    "Linden Research, Inc.": 1,
+    "Paxful Holdings, Inc.": 1,
+    "HANCOCK WHITNEY BANK": 1,
+    "Giggle Finance Inc.": 1,
+    "Marlette Funding, LLC": 1,
+    "RANDOLPH-BROOKS FEDERAL CREDIT UNION": 1,
+    "Security Credit Services, LLC": 1,
+    "CCF Intermediate Holdings LLC": 1,
+    "Glacier Bancorp Inc.": 1,
+    "Ava Finance, Inc": 1,
+    "PayFiniti, LLC": 1,
+    "Exto Inc.": 1,
+    "RENASANT CORPORATION": 1,
+    "Bitstamp USA, Inc.": 1,
+    "PRIMAVERA FINANCIAL, INC.": 1,
+    "Greenlight Financial Technology, Inc": 1,
+    "Plastiq Inc.": 1,
+    "NEW YORK COMMUNITY BANCORP INC": 1,
+    "WESTERN ALLIANCE BANCORPORATION": 1,
+    "Bakkt Opco Holdings, LLC": 1,
+    "WorldRemit Corp.": 1,
+    "Home Approvals Direct, Inc.": 1,
+    "Atlantic Union Bankshares, Inc.": 1,
+    "Kikoff Inc.": 1,
+    "Creditly Corp.": 1,
+    "208 Capital Holdings LLC": 1,
+    "ShoulderTap Technologies, Inc. d/b/a Fizz": 1,
+    "PROSPERITY BANCSHARES, INC.": 1,
+    "Checkbook Inc": 1,
+    "SM Law, PC": 1,
+    "Resurgent Capital Services L.P.": 1,
+    "Source Receivables Management LLC": 1,
+    "FloatMe Corp.": 1,
+    "Pomelo Technology US Inc": 1
+  },
+  "api_metadata": {
+    "license": "CC0",
+    "last_updated": "2026-12-06T12:00:00-05:00",
+    "last_indexed": "2026-12-06T12:00:00-05:00",
+    "total_record_count": 19686396,
+    "is_data_stale": false,
+    "has_data_issue": false,
+    "break_points": {
+      "2": [
+        1.0,
+        "9996975"
+      ],
+      "3": [
+        1.0,
+        "9994786"
+      ],
+      "4": [
+        1.0,
+        "9990386"
+      ],
+      "5": [
+        1.0,
+        "9987290"
+      ],
+      "6": [
+        1.0,
+        "9985637"
+      ],
+      "7": [
+        1.0,
+        "9984935"
+      ],
+      "8": [
+        1.0,
+        "9984618"
+      ],
+      "9": [
+        1.0,
+        "9983959"
+      ],
+      "10": [
+        1.0,
+        "9982876"
+      ],
+      "11": [
+        1.0,
+        "9982559"
+      ],
+      "12": [
+        1.0,
+        "9981161"
+      ],
+      "13": [
+        1.0,
+        "9975556"
+      ],
+      "14": [
+        1.0,
+        "9975082"
+      ],
+      "15": [
+        1.0,
+        "9973861"
+      ],
+      "16": [
+        1.0,
+        "9969804"
+      ],
+      "17": [
+        1.0,
+        "9968178"
+      ],
+      "18": [
+        1.0,
+        "9963069"
+      ],
+      "19": [
+        1.0,
+        "9962402"
+      ],
+      "20": [
+        1.0,
+        "9960605"
+      ],
+      "21": [
+        1.0,
+        "9960215"
+      ],
+      "22": [
+        1.0,
+        "9959379"
+      ],
+      "23": [
+        1.0,
+        "9958752"
+      ],
+      "24": [
+        1.0,
+        "9955276"
+      ],
+      "25": [
+        1.0,
+        "9953413"
+      ],
+      "26": [
+        1.0,
+        "9951742"
+      ],
+      "27": [
+        1.0,
+        "9950132"
+      ],
+      "28": [
+        1.0,
+        "9949486"
+      ],
+      "29": [
+        1.0,
+        "9948857"
+      ],
+      "30": [
+        1.0,
+        "9948340"
+      ],
+      "31": [
+        1.0,
+        "9947099"
+      ],
+      "32": [
+        1.0,
+        "9940488"
+      ],
+      "33": [
+        1.0,
+        "9939211"
+      ],
+      "34": [
+        1.0,
+        "9937800"
+      ],
+      "35": [
+        1.0,
+        "9937733"
+      ],
+      "36": [
+        1.0,
+        "9936938"
+      ],
+      "37": [
+        1.0,
+        "9936767"
+      ],
+      "38": [
+        1.0,
+        "9931596"
+      ],
+      "39": [
+        1.0,
+        "9928343"
+      ],
+      "40": [
+        1.0,
+        "9927437"
+      ],
+      "41": [
+        1.0,
+        "9926715"
+      ],
+      "42": [
+        1.0,
+        "9925254"
+      ],
+      "43": [
+        1.0,
+        "9924538"
+      ],
+      "44": [
+        1.0,
+        "9923309"
+      ],
+      "45": [
+        1.0,
+        "9921546"
+      ],
+      "46": [
+        1.0,
+        "9916006"
+      ],
+      "47": [
+        1.0,
+        "9911207"
+      ],
+      "48": [
+        1.0,
+        "9909788"
+      ],
+      "49": [
+        1.0,
+        "9908653"
+      ],
+      "50": [
+        1.0,
+        "9908087"
+      ],
+      "51": [
+        1.0,
+        "9906032"
+      ],
+      "52": [
+        1.0,
+        "9902515"
+      ],
+      "53": [
+        1.0,
+        "9902338"
+      ],
+      "54": [
+        1.0,
+        "9901397"
+      ],
+      "55": [
+        1.0,
+        "9898394"
+      ],
+      "56": [
+        1.0,
+        "9893328"
+      ],
+      "57": [
+        1.0,
+        "9893170"
+      ],
+      "58": [
+        1.0,
+        "9891353"
+      ],
+      "59": [
+        1.0,
+        "9885080"
+      ],
+      "60": [
+        1.0,
+        "9883448"
+      ],
+      "61": [
+        1.0,
+        "9882965"
+      ],
+      "62": [
+        1.0,
+        "9881034"
+      ],
+      "63": [
+        1.0,
+        "9879520"
+      ],
+      "64": [
+        1.0,
+        "9877943"
+      ],
+      "65": [
+        1.0,
+        "9877679"
+      ],
+      "66": [
+        1.0,
+        "9876925"
+      ],
+      "67": [
+        1.0,
+        "9875618"
+      ]
+    }
+  },
+  "checks": "Passed: exact API count, unique IDs, exact scope, date bounds, 24 months"
+}

@@ -1,0 +1,26 @@
+{
+  "source_csv_unchanged": true,
+  "notebook_unchanged": true,
+  "six_chart_queries_and_filters_unchanged": true,
+  "desktop_checked_pages": [
+    "Overview",
+    "Trends",
+    "Responses"
+  ],
+  "year_slicer_checked": {
+    "2024": {
+      "complaints": 5913,
+      "late": 74,
+      "timely_pct": 98.75
+    },
+    "2025": {
+      "complaints": 17150,
+      "late": 492,
+      "timely_pct": 97.13
+    }
+  },
+  "saved_default_year": "All",
+  "saved_opening_page": "Overview",
+  "backup": "output/before_reference_redesign",
+  "guide_pages": 4
+}

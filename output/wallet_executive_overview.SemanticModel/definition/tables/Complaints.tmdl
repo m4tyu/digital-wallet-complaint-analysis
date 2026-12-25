@@ -1,0 +1,331 @@
+table Complaints
+	lineageTag: 9748d0c1-5fa1-4405-98a6-a61e4a5f5365
+
+	measure 'Total Complaints' = COUNTROWS(Complaints)
+		formatString: #,0
+		lineageTag: 444529d3-49be-4080-84ac-04f7f80d36d6
+
+	measure 'Unique Complaint IDs' = DISTINCTCOUNT(Complaints[Complaint ID])
+		formatString: #,0
+		lineageTag: a3ac9b07-d72c-49aa-adad-58794e21d630
+
+	measure 'Timely Complaints' =
+			
+			CALCULATE(
+			    [Total Complaints],
+			    Complaints[Timely response?] = "Yes"
+			)
+		formatString: #,0
+		lineageTag: a6768fd8-52d4-4e51-b8ab-5314f6f4c53b
+
+	measure 'Late Complaints' =
+			
+			CALCULATE(
+			    [Total Complaints],
+			    Complaints[Timely response?] = "No"
+			)
+		formatString: #,0
+		lineageTag: ca110369-e998-4909-a856-2186cc2893f6
+
+	measure 'Timely Response %' =
+			
+			DIVIDE(
+			    [Timely Complaints],
+			    [Timely Complaints] + [Late Complaints]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 1bdbd824-a37f-4200-8a4d-40a7e31711af
+
+	measure 'Leading Issue Complaints' = CALCULATE([Total Complaints], Complaints[Issue] = "Unauthorized transactions or other transaction problem")
+		formatString: #,0
+		lineageTag: 45171fb4-e39e-422c-baed-7e14381a279a
+
+	measure 'Leading Issue Share' = DIVIDE([Leading Issue Complaints], CALCULATE([Total Complaints], REMOVEFILTERS(Complaints[Issue]), REMOVEFILTERS(Complaints[Issue Wrapped])))
+		formatString: 0.00%
+		lineageTag: aa50fd4b-f791-42bc-ae1b-5e02af4e1be2
+
+	measure 'Late Response Rate' = DIVIDE([Late Complaints], [Timely Complaints] + [Late Complaints])
+		formatString: 0.00%
+		lineageTag: e3f7f466-65b1-4037-85fe-9d77c852cb35
+
+	measure 'Annual Comparison Note' =
+			VAR Y24 = CALCULATE([Total Complaints], REMOVEFILTERS(DateTable), DateTable[Year] = 2024)
+			VAR Y25 = CALCULATE([Total Complaints], REMOVEFILTERS(DateTable), DateTable[Year] = 2025)
+			RETURN "2025 vs 2024: " & FORMAT(DIVIDE(Y25-Y24,Y24), "+0.00%;-0.00%;0.00%")
+		lineageTag: d3a01a22-eb3d-41f6-a3f1-e9fe25a32b19
+
+	measure 'Illustrative SLA Note' = IF([Timely Response %] >= 0.98, "Meets illustrative 98% target", "Below illustrative 98% target")
+		lineageTag: 76982aa3-2b44-47c7-b45f-377953ee1150
+
+	measure 'Late Concentration Note' =
+			VAR TopIssues = TOPN(2, ALLSELECTED(Complaints[Issue]), [Late Complaints], DESC, Complaints[Issue], ASC)
+			RETURN "Top 2 issues: " & FORMAT(DIVIDE(SUMX(TopIssues,[Late Complaints]),[Late Complaints]),"0.00%") & " of late responses"
+		lineageTag: 0b097dff-e67f-49f8-821e-a8b451be99ec
+
+	measure 'Issue Share of Complaints' = DIVIDE([Total Complaints], CALCULATE([Total Complaints], REMOVEFILTERS(Complaints[Issue]), REMOVEFILTERS(Complaints[Issue Wrapped])))
+		formatString: 0.00%
+		lineageTag: df302fc1-ecb6-4a20-b80c-5937d471af2f
+
+	measure 'Company Share of Complaints' = DIVIDE([Total Complaints], CALCULATE([Total Complaints], REMOVEFILTERS(Complaints[Company])))
+		formatString: 0.00%
+		lineageTag: a8adc4a6-f160-448b-9322-91483da52af7
+
+	measure 'Point Share of Complaints' = DIVIDE([Total Complaints], CALCULATE([Total Complaints], REMOVEFILTERS(Complaints[Company]), REMOVEFILTERS(Complaints[Issue]), REMOVEFILTERS(Complaints[Issue Wrapped])))
+		formatString: 0.00%
+		lineageTag: 5aa3a8ed-3514-4bef-9d44-13cfd50fe2bd
+
+	measure 'Company Bar Color' =
+			VAR Leaders = TOPN(1, ALLSELECTED(Complaints[Company]), [Total Complaints], DESC, Complaints[Company], ASC)
+			RETURN IF(SELECTEDVALUE(Complaints[Company]) IN Leaders, "#147D92", "#B8C1CB")
+		lineageTag: 4a93966c-f92c-4beb-8431-109c612315c3
+
+	measure 'Issue Bar Color' =
+			VAR Leaders = TOPN(1, ALLSELECTED(Complaints[Issue]), [Total Complaints], DESC, Complaints[Issue], ASC)
+			RETURN IF(SELECTEDVALUE(Complaints[Issue]) IN Leaders, "#147D92", "#B8C1CB")
+		lineageTag: 697252cc-6ab5-4b21-b71d-958f7afd59e5
+
+	measure 'Priority Color' = IF([Total Complaints] >= 2562.555555555556 && [Late Response Rate] >= 0.027515117140841882, "#147D92", "#B8C1CB")
+		lineageTag: d7430a3f-aff8-4ccf-ac4c-6206beeb34ee
+
+	measure 'Company Driver Title' =
+			VAR Leaders = TOPN(1, ALLSELECTED(Complaints[Company]), [Total Complaints], DESC, Complaints[Company], ASC)
+			VAR N = SUMX(Leaders,[Total Complaints])
+			VAR Denom = CALCULATE([Total Complaints], REMOVEFILTERS(Complaints[Company]))
+			RETURN CONCATENATEX(Leaders,Complaints[Company],"") & ": " & FORMAT(DIVIDE(N,Denom),"0.00%") & " of complaints | Review volume"
+		lineageTag: 04e53b1d-f058-41d0-b6e5-95cb8ac93cc4
+
+	measure 'Issue Driver Title' =
+			VAR Leaders = TOPN(1, ALLSELECTED(Complaints[Issue]), [Total Complaints], DESC, Complaints[Issue], ASC)
+			RETURN "Leading issue: " & FORMAT(DIVIDE(SUMX(Leaders,[Total Complaints]),CALCULATE([Total Complaints],REMOVEFILTERS(Complaints[Issue]))),"0.00%") & " of complaints | Start investigation"
+		lineageTag: a664ab2d-271e-4717-acc5-d6566b543d5e
+
+	measure 'Companies Reported' = DISTINCTCOUNT(Complaints[Company])
+		formatString: #,0
+		lineageTag: 7dc3e69c-090d-47c9-be1d-8097ef768d37
+
+	measure 'Top Issue Share' =
+			VAR I = TOPN(1, VALUES(Complaints[Issue]), [Total Complaints], DESC, Complaints[Issue], ASC)
+			RETURN DIVIDE(SUMX(I,[Total Complaints]),[Total Complaints])
+		formatString: 0.00%
+		lineageTag: 3731a7ec-2ea7-4633-8c65-a828fad659a7
+
+	measure 'Annual Change %' =
+			VAR A = CALCULATE([Total Complaints], REMOVEFILTERS(DateTable), DateTable[Year] = 2024)
+			VAR B = CALCULATE([Total Complaints], REMOVEFILTERS(DateTable), DateTable[Year] = 2025)
+			RETURN DIVIDE(B-A,A)
+		formatString: +0.00%;-0.00%;0.00%
+		lineageTag: 245eea16-5470-4037-8992-c1634420ce8e
+
+	measure 'Late Rate Note' = FORMAT([Late Response Rate],"0.00%") & " of known response statuses"
+		lineageTag: 78fb7a1f-15b7-474c-95d8-0cabfe3e5e8e
+
+	measure 'Executive Company Title' =
+			VAR T = TOPN(5, ALLSELECTED(Complaints[Company]), [Total Complaints], DESC, Complaints[Company], ASC)
+			RETURN "Top 5 companies | " & FORMAT(DIVIDE(SUMX(T,[Total Complaints]),CALCULATE([Total Complaints],REMOVEFILTERS(Complaints[Company]))),"0.00%") & " of complaints"
+		lineageTag: f677845b-55e3-4258-a548-33bdcd104380
+
+	measure 'Executive Company Color' =
+			VAR T = TOPN(1, ALLSELECTED(Complaints[Company]), [Total Complaints], DESC, Complaints[Company], ASC)
+			RETURN IF(SELECTEDVALUE(Complaints[Company]) IN T,"#CE431C","#0B3260")
+		lineageTag: 574fe291-b418-4558-8209-b490a3a603c9
+
+	measure 'Executive Issue Title' =
+			VAR T = TOPN(5, ALLSELECTED(Complaints[Issue]), [Total Complaints], DESC, Complaints[Issue], ASC)
+			RETURN "Top 5 issues | " & FORMAT(DIVIDE(SUMX(T,[Total Complaints]),CALCULATE([Total Complaints],REMOVEFILTERS(Complaints[Issue Wrapped]))),"0.00%") & " of selection"
+		lineageTag: e1570de9-c53b-4d80-88c4-c9e7132f6f5d
+
+	measure 'Executive Issue Color' =
+			VAR T = TOPN(1, ALLSELECTED(Complaints[Issue Wrapped]), [Total Complaints], DESC, Complaints[Issue Wrapped], ASC)
+			RETURN IF(SELECTEDVALUE(Complaints[Issue Wrapped]) IN T,"#CE431C","#0B3260")
+		lineageTag: d1998a49-4b19-4ab3-a859-d87824b962e6
+
+	measure 'Executive Trend Title' =
+			VAR T = TOPN(1, ADDCOLUMNS(VALUES(DateTable[YearMonth]),"N",[Total Complaints]),[N],DESC,DateTable[YearMonth],ASC)
+			RETURN "Monthly complaints | Peak " & CONCATENATEX(T,DateTable[YearMonth] & ": " & FORMAT([N],"#,0"),"")
+		lineageTag: 60ce765a-72bf-4995-be4d-0f52811c6da6
+
+	measure 'Executive Action Note' =
+			VAR T = TOPN(2, ALLSELECTED(Complaints[Issue]), [Late Complaints], DESC, Complaints[Issue], ASC)
+			RETURN "Late-response workload: " & CONCATENATEX(T,Complaints[Issue] & " (" & FORMAT([Late Complaints],"#,0") & ")","; ",[Late Complaints],DESC)
+		lineageTag: d09b293e-7491-4c1d-af54-d2d9c4f13a7a
+
+	measure 'Gauge Minimum' = 0
+		formatString: 0%
+		lineageTag: 09fc19a6-ee63-4a3f-a99f-7044f5dfda08
+
+	measure 'Gauge Maximum' = 1
+		formatString: 0%
+		lineageTag: 448ec19d-4acd-4d73-8998-484657804255
+
+	measure 'Illustrative Timely Target' = 0.98
+		formatString: 0%
+		lineageTag: ebce0e53-6cfb-41df-8278-73e338bcf351
+
+	measure 'Executive Issue Share' = DIVIDE([Total Complaints], CALCULATE([Total Complaints], REMOVEFILTERS(Complaints[Issue Wrapped])))
+		formatString: 0.00%
+
+	column 'Date received'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d57eab06-9f8f-4ef4-8d60-3a2bfa1a594d
+		summarizeBy: none
+		sourceColumn: Date received
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Product
+		dataType: string
+		lineageTag: 785877eb-fd79-4ac5-b6af-c016b4ccf12a
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-product
+		dataType: string
+		lineageTag: dc85deac-0d73-4cdb-890f-b0d76c10550f
+		summarizeBy: none
+		sourceColumn: Sub-product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Issue
+		dataType: string
+		lineageTag: dec77674-a1ba-482f-9031-e477411888a1
+		summarizeBy: none
+		sourceColumn: Issue
+
+		annotation SummarizationSetBy = Automatic
+
+	column Sub-issue
+		dataType: string
+		lineageTag: a978759b-0df7-4578-a90d-877dc3ec84ff
+		summarizeBy: none
+		sourceColumn: Sub-issue
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Company public response'
+		dataType: string
+		lineageTag: 269cd609-801d-43eb-8130-ba01cf04ef12
+		summarizeBy: none
+		sourceColumn: Company public response
+
+		annotation SummarizationSetBy = Automatic
+
+	column Company
+		dataType: string
+		lineageTag: dc600df7-ccd7-4d5d-bdea-f40e9fb2904f
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 2df07be9-c722-4fcb-9cbc-67003e8439b0
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ZIP code'
+		dataType: string
+		lineageTag: d109efba-0b4c-44a3-8b45-840c193131f7
+		summarizeBy: none
+		sourceColumn: ZIP code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tags
+		dataType: string
+		lineageTag: db5730c5-f303-42b4-bc1f-0bfbde1d9a9e
+		summarizeBy: none
+		sourceColumn: Tags
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Submitted via'
+		dataType: string
+		lineageTag: eb2052f1-a77b-4984-9cdc-f4c869cb252b
+		summarizeBy: none
+		sourceColumn: Submitted via
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date sent to company'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c9e75a61-6d1a-4d57-805e-60de25ec532c
+		summarizeBy: none
+		sourceColumn: Date sent to company
+
+		variation Variation
+			isDefault
+			relationship: a77afcca-e0af-46ca-a1ab-305e948b6498
+			defaultHierarchy: LocalDateTable_32cee90c-34a9-40d0-be0b-307376ed10c6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Company response to consumer'
+		dataType: string
+		lineageTag: 8988dd7c-47b3-46c7-a340-4e89b2c6a0b9
+		summarizeBy: none
+		sourceColumn: Company response to consumer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Timely response?'
+		dataType: string
+		lineageTag: 828518b6-53de-4fc9-8c0c-1a2d8994c7c5
+		summarizeBy: none
+		sourceColumn: Timely response?
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Complaint ID'
+		dataType: string
+		lineageTag: 2288f38b-8e41-46fb-91ec-1793a97c96c6
+		summarizeBy: none
+		sourceColumn: Complaint ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Issue Wrapped' =
+			SWITCH(Complaints[Issue],
+			    "Trouble accessing funds in your mobile or digital wallet", "Trouble accessing funds in your" & UNICHAR(10) & "mobile or digital wallet",
+			    "Fraud or scam", "Fraud or scam",
+			    "Unauthorized transactions or other transaction problem", "Unauthorized transactions or" & UNICHAR(10) & "other transaction problem",
+			    "Confusing or misleading advertising or marketing", "Confusing or misleading" & UNICHAR(10) & "advertising or marketing",
+			    "Managing, opening, or closing your mobile wallet account", "Managing, opening, or closing" & UNICHAR(10) & "your mobile wallet account",
+			    "Unexpected or other fees", "Unexpected or other fees",
+			    "Confusing or missing disclosures", "Confusing or missing" & UNICHAR(10) & "disclosures",
+			    "Problem adding money", "Problem adding money",
+			    "Overdraft, savings, or rewards features", "Overdraft, savings, or rewards" & UNICHAR(10) & "features",
+			    Complaints[Issue]
+			 )
+		dataType: string
+		lineageTag: 8d93745a-e14d-4537-8a3a-8f1aaf3a3ef6
+		summarizeBy: none
+
+	partition Complaints = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(File.Contents("C:\Users\Lenovo\OneDrive\Documents\ChatGPT\Analysis Project\data\raw\digital_wallet_2024_2025.csv"), [Delimiter = ",", Columns = 15, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Extracted first characters" = Table.TransformColumns(#"Promoted headers", {{"Date sent to company", each Text.Start(_, 10), type text}}),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Extracted first characters", {{"Date sent to company", type date}}),
+				  #"Extracted first characters 2" = Table.TransformColumns(#"Changed column type", {{"Date received", each Text.Start(_, 10), type text}}),
+				  #"Changed column type 1" = Table.TransformColumnTypes(#"Extracted first characters 2", {{"Date received", type datetime
+				}}),
+				  #"Changed column type 2" = Table.TransformColumnTypes(#"Changed column type 1", {{"Date received", type date}})
+				in
+				  #"Changed column type 2"
+
+	annotation PBI_ResultType = Table
+
