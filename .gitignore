@@ -11,3 +11,5 @@ data/processed/*
 .specify/
 **/.pbi/cache.abf
 **/.pbi/localSettings.json
+PORTFOLIO_HANDOFF.md
+portfolio-handoff/
