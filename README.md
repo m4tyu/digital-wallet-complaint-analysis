@@ -56,7 +56,7 @@ A portfolio data analytics project designed for a **Customer Operations Manager*
 
 - **How I framed the analysis:** Instead of ranking issues by raw volume alone, I combined **volume (workload)**, **monthly spike behavior (acute vs. baseline)**, **company concentration**, and **late-response rate (operational strain)** to separate high-volume issues from issues causing disproportionate SLA delays.
 - **SQL approach:** Used SQLite/DuckDB CTEs and window functions (`SUM(...) OVER ()` for segment/issue shares, `COUNT(*) FILTER (WHERE ...)` for timely vs. late rates, and month-over-month decomposition for the Jan 2025 spike) with explicit `NULLIF(..., 0)` guards.
-- **Dashboard design:** Built a single-page Power BI executive overview (`wallet_executive_overview.pbip` / `.pbix`) with KPI cards, dynamic insight titles, Top 5 company/issue breakdowns, a 24-month trend with mean reference line, and explicit data caveats in the left rail.
+- **Dashboard design:** Built a single-page Power BI executive overview (`wallet_executive_overview.pbip`) with KPI cards, dynamic insight titles, Top 5 company/issue breakdowns, a 24-month trend with mean reference line, and explicit data caveats in the left rail.
 
 ---
 
@@ -69,7 +69,7 @@ A portfolio data analytics project designed for a **Customer Operations Manager*
    - Exploratory queries (`01_issue_volume.sql` – `12_issue_prioritization.sql`) target `digital_wallet_2024_2025` (used in `notebooks/digital_wallet_eda.ipynb` via DuckDB).
    - Dashboard validation queries (`sql/executive_overview_validation.sql`) run in DuckDB or SQLite against the `complaints` table.
 3. **Power BI Dashboard (`output/`):**
-   - Open `output/wallet_executive_overview.pbip` (or `output/wallet_executive_overview.pbix`) in Power BI Desktop.
+   - Open `output/wallet_executive_overview.pbip` in Power BI Desktop.
 
 ## Project Structure
 
@@ -78,4 +78,4 @@ A portfolio data analytics project designed for a **Customer Operations Manager*
 - `notebooks/`: Exploratory DuckDB/Python notebooks (`notebooks/digital_wallet_eda.ipynb`)
 - `data/inspection/`: Source metadata and coverage checks (`coverage.json`)
 - `docs/`: Source inspection notes (`docs/source-inspection.md`) and reasoning workbook (`docs/analysis-workbook.md`)
-- `output/`: Power BI project (`wallet_executive_overview.pbip`), `.pbix`, validation JSONs, and dashboard screenshots
+- `output/`: Power BI project (`wallet_executive_overview.pbip`), validation JSONs, and dashboard screenshots

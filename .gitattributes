@@ -1,0 +1,4 @@
+*.ipynb linguist-documentation
+output/** linguist-vendored
+data/inspection/** linguist-vendored
+.specify/** linguist-vendored
